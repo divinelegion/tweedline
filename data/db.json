@@ -1,0 +1,310 @@
+{
+  "settings": {
+    "storeName": "TWEEDLINE",
+    "tagline": "Timeless Confidence",
+    "announcement": "Introducing “The Tweed Femme” — now live. Nationwide delivery across Nigeria.",
+    "heroTitle": "TWEED FEMME",
+    "heroSub": "Tweed tailoring for her and him — designed for timeless confidence.",
+    "heroImage": "/img/cell-31.jpg",
+    "about": "TWEEDLINE creates considered tailoring in rich tweeds and timeless silhouettes — made to be worn, loved and lived in, season after season.",
+    "currency": "₦",
+    "contactEmail": "hello@tweedline.ng",
+    "phone": "",
+    "instagram": "https://instagram.com/tweedline.ng",
+    "tiktok": "https://tiktok.com/",
+    "paymentNote": "Bank transfer / card on checkout, or pay on delivery where available.",
+    "shippingNote": "Dispatched in 2–4 business days. Nationwide delivery across Nigeria.",
+    "saleActive": false,
+    "salePercent": 0
+  },
+  "products": [
+    {
+      "id": "w1",
+      "name": "The Tweed Femme Jacket — Yellow",
+      "category": "Women's Jackets",
+      "price": 0,
+      "compareAt": 0,
+      "stock": 0,
+      "badge": "Signature",
+      "color": "Sunshine Yellow",
+      "sizes": [],
+      "description": "Our signature fitted tweed jacket — covered buttons, flap pockets and a sculpted peplum waist. One size fits all.",
+      "image": "/img/cell-31.jpg",
+      "featured": true
+    },
+    {
+      "id": "w2",
+      "name": "Tweed Peplum Jacket — Grey",
+      "category": "Women's Jackets",
+      "price": 0,
+      "compareAt": 0,
+      "stock": 0,
+      "badge": "Bestseller",
+      "color": "Grey Bouclé",
+      "sizes": [],
+      "description": "Soft bouclé tweed jacket with a flattering peplum waist and flap pockets. One size fits all.",
+      "image": "/img/cell-01.jpg",
+      "featured": true
+    },
+    {
+      "id": "w3",
+      "name": "Tweed Jacket — Pink",
+      "category": "Women's Jackets",
+      "price": 55000,
+      "compareAt": 68000,
+      "stock": 20,
+      "badge": "",
+      "color": "Blush Pink",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Fitted pink tweed jacket with puff sleeves, covered buttons and flap pockets. One size fits all.",
+      "image": "/img/cell-11.jpg",
+      "featured": false
+    },
+    {
+      "id": "w4",
+      "name": "Tweed Peplum Jacket — Silver Grey",
+      "category": "Women's Jackets",
+      "price": 52000,
+      "compareAt": 65000,
+      "stock": 20,
+      "badge": "",
+      "color": "Silver Grey",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "A silver-grey fitted tweed jacket, tailored for an elegant, sculpted silhouette. One size fits all.",
+      "image": "/img/cell-21.jpg",
+      "featured": false
+    },
+    {
+      "id": "m1",
+      "name": "Tweed Overshirt — Red",
+      "category": "Men's Overshirts",
+      "price": 45000,
+      "compareAt": 58000,
+      "stock": 20,
+      "badge": "Bestseller",
+      "color": "Deep Red",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Bold red tweed overshirt jacket with chest pockets — front and back views shown. One size fits all.",
+      "image": "/img/cell-02.jpg",
+      "featured": true
+    },
+    {
+      "id": "m2",
+      "name": "Tweed Overshirt — Orange",
+      "category": "Men's Overshirts",
+      "price": 45000,
+      "compareAt": 58000,
+      "stock": 20,
+      "badge": "",
+      "color": "Burnt Orange",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Statement orange tweed overshirt with patch pockets. One size fits all.",
+      "image": "/img/cell-12.jpg",
+      "featured": false
+    },
+    {
+      "id": "m3",
+      "name": "Herringbone Overshirt — Brown",
+      "category": "Men's Overshirts",
+      "price": 48000,
+      "compareAt": 62000,
+      "stock": 20,
+      "badge": "",
+      "color": "Brown Herringbone",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Brown herringbone tweed overshirt jacket — a rich, heritage texture. One size fits all.",
+      "image": "/img/cell-22.jpg",
+      "featured": false
+    },
+    {
+      "id": "m4",
+      "name": "Check Overshirt Jacket — Black",
+      "category": "Men's Overshirts",
+      "price": 48000,
+      "compareAt": 62000,
+      "stock": 20,
+      "badge": "",
+      "color": "Black Check",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Black checked tweed overshirt jacket with flap chest pockets. One size fits all.",
+      "image": "/img/cell-32.jpg",
+      "featured": false
+    },
+    {
+      "id": "m5",
+      "name": "Short-Sleeve Tweed Shirt — Black",
+      "category": "Men's Shirts",
+      "price": 35000,
+      "compareAt": 45000,
+      "stock": 19,
+      "badge": "",
+      "color": "Black Check",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve camp-collar tweed shirt in black check. One size fits all.",
+      "image": "/img/cell-00.jpg",
+      "featured": false
+    },
+    {
+      "id": "m6",
+      "name": "Short-Sleeve Tweed Shirt — Grey",
+      "category": "Men's Shirts",
+      "price": 35000,
+      "compareAt": 45000,
+      "stock": 19,
+      "badge": "",
+      "color": "Grey Check",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve tweed shirt in classic grey check with chest pockets. One size fits all.",
+      "image": "/img/cell-10.jpg",
+      "featured": false
+    },
+    {
+      "id": "m7",
+      "name": "Short-Sleeve Tweed Shirt — Brown Check",
+      "category": "Men's Shirts",
+      "price": 35000,
+      "compareAt": 45000,
+      "stock": 20,
+      "badge": "",
+      "color": "Brown Check",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve camp shirt in brown heritage check. One size fits all.",
+      "image": "/img/cell-20.jpg",
+      "featured": false
+    },
+    {
+      "id": "m8",
+      "name": "Short-Sleeve Tweed Shirt — Charcoal",
+      "category": "Men's Shirts",
+      "price": 35000,
+      "compareAt": 45000,
+      "stock": 20,
+      "badge": "",
+      "color": "Charcoal",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve charcoal tweed shirt — neat, smart and versatile. One size fits all.",
+      "image": "/img/cell-30.jpg",
+      "featured": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "idmxs360pxxsej",
+      "code": "TL-4052",
+      "at": "2026-12-17T21:43:19.845Z",
+      "status": "New",
+      "customer": {
+        "name": "Divine Olarinde",
+        "email": "divineadebowale2005@gmail.com",
+        "phone": "",
+        "address": "Guhh"
+      },
+      "items": [
+        {
+          "id": "m6",
+          "qty": 1,
+          "size": "One Size",
+          "price": 35000,
+          "name": "Short-Sleeve Tweed Shirt — Grey"
+        },
+        {
+          "id": "m5",
+          "qty": 1,
+          "size": "One Size",
+          "price": 35000,
+          "name": "Short-Sleeve Tweed Shirt — Black"
+        }
+      ],
+      "subtotal": 70000,
+      "discount": 0,
+      "promo": null,
+      "total": 70000
+    },
+    {
+      "id": "idmxruw7uw6p19",
+      "code": "TL-7979",
+      "at": "2026-12-17T17:51:45.608Z",
+      "status": "New",
+      "customer": {
+        "name": "Adaeze O",
+        "email": "adaeze@example.com"
+      },
+      "items": [
+        {
+          "id": "w1",
+          "qty": 1,
+          "size": "One Size",
+          "price": 55000,
+          "name": "The Tweed Femme Jacket — Yellow"
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 5500,
+      "promo": "TWEED10",
+      "total": 49500
+    },
+    {
+      "id": "idmxruruxhbod6",
+      "code": "TL-1835",
+      "at": "2026-12-17T17:48:22.229Z",
+      "status": "New",
+      "customer": {
+        "name": "Adaeze O",
+        "email": "adaeze@example.com",
+        "address": "12 Adeola Odeku, Victoria Island, Lagos"
+      },
+      "items": [
+        {
+          "id": "w1",
+          "qty": 1,
+          "size": "One Size",
+          "name": "The Tweed Femme Jacket — Yellow"
+        }
+      ],
+      "subtotal": 55000,
+      "discount": 5500,
+      "promo": "TWEED10",
+      "total": 49500
+    }
+  ],
+  "subscribers": [],
+  "promos": [
+    {
+      "id": "idmxrhimfkdata",
+      "code": "TWEED10",
+      "type": "percent",
+      "value": 0,
+      "active": true,
+      "at": "2026-12-17T11:37:16.304Z"
+    }
+  ],
+  "admins": [
+    {
+      "id": "root",
+      "email": "admin@tweedline.com",
+      "salt": "a01d65a591822539",
+      "hash": "f85dab5ada44ae196de976e095f874261d23d244aec7677b8aaad4f01ba05bc8",
+      "createdAt": "2026-12-17T20:23:32.539Z"
+    }
+  ]
+}

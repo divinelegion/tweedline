@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order — TWEEDLINE</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.oWrap{max-width:760px;margin:auto;padding:clamp(4rem,10vw,7rem) var(--gutter) 5rem}
+.oCard{background:var(--off-white);border:1px solid var(--line);padding:44px 40px}
+.oCard h1{font-family:var(--display);font-weight:600;letter-spacing:-.05em;line-height:.95;font-size:clamp(32px,5vw,56px);margin:0 0 .5rem}
+.oCode{font:700 13px var(--sans);letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-bottom:28px}
+.oRow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font:14px var(--sans)}
+.oRow b{font-weight:600}
+.oTotal{font:600 1.3rem var(--display);letter-spacing:-.02em;display:flex;justify-content:space-between;padding:20px 0 6px}
+.oMeta{font:13px/1.8 var(--sans);color:var(--muted);margin-top:22px}
+.oStatus{display:inline-block;padding:.35rem .6rem;background:var(--accent);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.oBack{display:inline-block;margin-top:30px;font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:.15rem}
+.oBack:hover{background:var(--obsidian);color:var(--off-white)}
+</style></head><body>
+<div class="topbar" id="announce"></div>
+<header class="site-header"><div class="header-inner"><nav class="links"></nav><a class="logo" href="/"><b>TWEEDLINE</b><small>Timeless Confidence</small></a><div class="navright"><a class="cartbtn" href="/">Shop</a></div></div></header>
+<main class="oWrap"><div class="oCard" id="oCard"><p class="oMeta">Loading order…</p></div></main>
+<script>
+const $=s=>document.querySelector(s),money=n=>'₦'+Number(n).toLocaleString('en-NG');
+const code=decodeURIComponent(location.pathname.split('/').pop());
+fetch('/api/order/'+encodeURIComponent(code)).then(r=>r.json()).then(o=>{
+ if(o.error){$('#oCard').innerHTML=`<h1>Order not found</h1><p class="oMeta">Check the code and try again.</p><a class="oBack" href="/">← Back to store</a>`;return}
+ document.title=`Order ${o.code} — TWEEDLINE`;
+ $('#oCard').innerHTML=`<div class="oStatus">${esc(o.status)}</div><h1>Thank you, ${esc(o.customer.name.split(' ')[0])}.</h1>
+ <div class="oCode">Order ${esc(o.code)}</div>
+ ${o.items.map(i=>`<div class="oRow"><span>${esc(i.name)} · ${esc(i.size||'One Size')} × ${i.qty}</span><b>${money((i.price??0)*i.qty)}</b></div>`).join('')}
+ ${o.discount?`<div class="oRow"><span>Discount${o.promo?' · '+esc(o.promo):''}</span><b>−${money(o.discount)}</b></div>`:''}
+ <div class="oTotal"><span>Total</span><span>${money(o.total)}</span></div>
+ <p class="oMeta">Placed ${new Date(o.at).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'})} · Delivery to ${esc(o.customer.email||'your email')} within 2–4 business days.<br>We'll contact you to confirm payment and delivery.</p>
+ <a class="oBack" href="/">← Continue shopping</a>`;
+}).catch(()=>{$('#oCard').innerHTML='<h1>Something went wrong</h1><a class="oBack" href="/">← Back to store</a>'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('/api/settings').then(r=>r.json()).then(s=>{$('#announce').textContent=s.announcement||''});
+</script></body></html>

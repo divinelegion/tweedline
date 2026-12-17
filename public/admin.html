@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TWEEDLINE Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--obsidian:#3b2113;--off-white:#faf6ef;--stone:#e7dccb;--gold:#c9a45c;--accent:#c9a45c;--ink:#2a1a10;--mute:#8a715c;--line:#e7dccb;--serif:'Space Grotesk',sans-serif;--sans:'Inter',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#faf6ef;min-height:100vh;font-family:var(--sans);color:var(--ink)}
+.orb,.grain{display:none}
+/* ——— sidebar ——— */
+.side{position:fixed;top:0;left:0;bottom:0;width:250px;background:var(--obsidian);color:var(--off-white);display:flex;flex-direction:column;z-index:10}
+.slogo{padding:28px 24px 22px;border-bottom:1px solid rgba(233,217,195,.16)}
+.slogo .mark{width:44px;height:44px;border-radius:50%;background:var(--off-white);color:var(--obsidian);display:inline-flex;align-items:center;justify-content:center;font:700 22px var(--serif)}
+.slogo b{display:block;letter-spacing:-.04em;font-size:16px;margin-top:14px;font-family:var(--serif)}
+.slogo small{display:block;font:400 10px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#c9a876;margin-top:4px}
+.snav{flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:none;border-radius:0;background:transparent;color:#e8d7bf;font:600 13px var(--sans);letter-spacing:.06em;cursor:pointer;transition:background .16s ease;text-align:left}
+.navbtn svg{width:17px;height:17px;flex-shrink:0;opacity:.75}
+.navbtn:hover{background:#4a2f1d;color:var(--off-white)}
+.navbtn.on{background:#4a2f1d;color:var(--off-white);box-shadow:inset 3px 0 0 var(--accent)}
+.navbtn.on svg{opacity:1}
+.sfoot{padding:18px 20px;border-top:1px solid rgba(233,217,195,.16);display:flex;flex-direction:column;gap:10px}
+.sfoot a{color:#c9a876;font:600 12px var(--sans);letter-spacing:.08em;text-decoration:none;transition:color .2s}
+.sfoot a:hover{color:var(--off-white)}
+/* ——— main ——— */
+.main{margin-left:250px;padding:36px 36px 100px;position:relative;z-index:2;max-width:1400px}
+h1.serif{font-family:var(--serif);font-weight:600;margin:0 0 6px;font-size:44px;letter-spacing:-.05em;line-height:1}
+h1.serif::after{content:'';display:block;width:72px;height:3px;margin-top:14px;background:var(--accent)}
+.meta{color:var(--mute);font-size:14px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:28px 0}
+.stat{background:#fdfaf4;border:1px solid var(--line);padding:24px;position:relative;overflow:hidden;transition:transform .2s ease}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--obsidian)}
+.stat:hover{transform:translateY(-3px)}
+.stat .meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.stat b{font-size:34px;color:var(--obsidian);font-family:var(--serif);font-weight:600}
+.card2{background:#fdfaf4;border:1px solid var(--line);padding:30px;margin-bottom:22px}
+.card2 h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:-.02em;margin:0 0 18px}
+.card2 h3::after{content:'';display:block;width:44px;height:2px;margin-top:8px;background:var(--accent)}
+table{width:100%;border-collapse:separate;border-spacing:0;font:14px var(--sans)}th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:800;background:var(--off-white)}tr{transition:background .2s}tr:hover{background:#f5ede0}
+input,select,textarea{width:100%;padding:12px 15px;border:1px solid var(--charcoal);border-radius:0;margin:6px 0 14px;font-family:var(--sans);font-size:14px;background:#fdfaf4;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--obsidian);box-shadow:0 0 0 3px rgba(17,17,17,.08)}
+label{font:800 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:block;margin-top:8px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.smallbtn{padding:8px 15px;border-radius:0;border:1px solid var(--line);background:#fdfaf4;font:700 12px var(--sans);cursor:pointer;transition:all .16s}
+.smallbtn:hover{background:var(--obsidian);color:var(--off-white);border-color:var(--obsidian)}
+.danger{color:#a33;border-color:rgba(163,51,51,.35)}.danger:hover{background:#fce8e8;color:#a33}
+.pill{display:inline-block;padding:5px 13px;background:var(--stone);font:800 11px var(--sans);color:var(--obsidian)}
+.btn{background:var(--obsidian);color:var(--off-white);padding:14px 30px;border:1px solid var(--obsidian);border-radius:0;font:800 14px var(--sans);cursor:pointer;transition:all .16s;position:relative;overflow:hidden}
+.btn:hover{background:transparent;color:var(--obsidian)}
+.btn.ghost{background:#fdfaf4;color:var(--obsidian);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--obsidian);color:var(--off-white)}
+.switch{position:relative;display:inline-block;width:46px;height:26px;cursor:pointer;vertical-align:middle}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .sl{position:absolute;inset:0;background:var(--stone);border-radius:999px;transition:.3s}
+.switch .sl:before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fdfaf4;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch input:checked+.sl{background:var(--obsidian)}
+.switch input:checked+.sl:before{transform:translateX(20px)}
+/* ——— product cards (home style) ——— */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pcard{background:#fdfaf4;border:1px solid var(--line);overflow:hidden;transition:transform .2s;transform-style:preserve-3d;will-change:transform}
+.pcard:hover{transform:translateY(-4px)}
+.pcard .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard:hover .ph img{transform:scale(1.03)}
+.pcard .badge{position:absolute;top:12px;left:12px;padding:5px 12px;background:var(--obsidian);color:var(--off-white);font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.pcard .stock{position:absolute;top:12px;right:12px;padding:5px 12px;background:var(--off-white);font:700 10px var(--sans);color:var(--obsidian)}
+.pcard .stock.low{background:#f8e3e3;color:#a33}
+.pcard .bd{padding:18px 18px 14px}
+.pcard .cat{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pcard h4{font:600 19px var(--serif);letter-spacing:-.02em;color:var(--obsidian);margin:6px 0 4px}
+.pcard .pr{font:700 16px var(--sans);color:var(--obsidian)}
+.pcard .pr s{font:400 13px var(--sans);color:var(--mute);margin-left:8px}
+.pcard .opts{display:flex;gap:8px;padding:0 18px 18px;flex-wrap:wrap;align-items:center}
+.pcard .feat{display:flex;align-items:center;gap:8px;font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:auto}
+.addtile{border:2px dashed var(--stone);border-radius:0;display:flex;align-items:center;justify-content:center;min-height:320px;cursor:pointer;background:#fdfaf4;transition:all .2s;font:700 14px var(--sans);color:var(--obsidian);flex-direction:column;gap:10px}
+.addtile:hover{background:var(--off-white);border-color:var(--obsidian);transform:translateY(-3px)}
+.addtile span{font-size:34px;color:var(--gold)}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.side{position:fixed;left:0;right:0;bottom:auto;width:auto;flex-direction:row;align-items:center;padding:10px 14px;gap:8px;overflow-x:auto}.slogo{padding:0;border:0;display:flex;align-items:center;gap:10px}.slogo .mark{width:34px;height:34px;font-size:16px}.slogo b{margin:0;font-size:12px}.slogo small{display:none}.snav{flex-direction:row;padding:0;gap:4px}.navbtn{padding:9px 13px;white-space:nowrap}.navbtn svg{display:none}.navbtn.on{box-shadow:inset 0 -3px 0 var(--gold)}.sfoot{display:none}.main{margin-left:0;padding:86px 14px 80px}.pgrid{grid-template-columns:1fr}.f2,.f3{grid-template-columns:1fr}h1.serif{font-size:28px}
+.card2{padding:18px 14px;overflow-x:auto}.card2 table{min-width:640px}.card2 h3{font-size:19px}
+table.res{min-width:0}table.res thead,table.res tr:first-child{display:none}table.res tr{display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;padding:8px 6px;background:rgba(255,255,255,.6)}
+table.res td{display:block;border:0;padding:7px 12px;word-break:break-word}
+table.res td:before{content:attr(data-l);display:block;font:800 10px Inter;letter-spacing:.12em;text-transform:uppercase;color:#8a715d;margin-bottom:2px}
+.stats{gap:12px;margin:20px 0}.stat{padding:16px 14px;border-radius:14px}.stat b{font-size:24px}.stat .meta{font-size:10px}
+.pcard .opts{padding:0 14px 14px}.pcard h4{font-size:17px}
+.addtile{min-height:180px}
+input,select,textarea{font-size:16px}
+.btn,.smallbtn{font-size:13px}
+#pageTitle{margin-top:4px}
+.pageSub,.meta{font-size:13px}}
+</style></head><body>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="grain"></div>
+<aside class="side" id="side" style="display:none">
+ <div class="slogo"><div><b>TWEEDLINE</b><small>Admin Studio</small></div></div>
+ <nav class="snav" id="tabs"></nav>
+ <div class="sfoot"><a href="/">← View storefront</a><a href="#" id="logout">Log out</a></div>
+</aside>
+<div class="main" id="loginBox" style="margin:auto;max-width:520px;padding-top:120px"><div class="card2" style="box-shadow:0 16px 52px rgba(139,113,93,.18)"><h1 class="serif" style="font-size:34px">Admin login</h1><p class="meta" style="margin:14px 0 22px">Default: admin@tweedline.com / admin123</p>
+<form id="loginForm"><label>Email</label><input id="liEmail" type="email" required value="admin@tweedline.com"><label>Password</label><input id="liPass" type="password" required placeholder="••••••••"><button class="btn" style="width:100%;margin-top:10px">Login</button><p id="loginErr" style="color:#a33;font:13px Inter"></p></form></div></div>
+<div class="main" id="dash" style="display:none"><h1 class="serif" id="pageTitle">Dashboard</h1><p class="meta" id="pageSub"></p>
+<div class="stats" id="stats"></div><div id="view"></div></div>
+<script>
+let db=null,tab='products',me={};const $=s=>document.querySelector(s);const tok=()=>localStorage.getItem('tl_token')||'';
+const money=n=>'₦'+Number(n).toLocaleString('en-NG');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={products:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l6 4 6-4M3 8l9 5 9-5v10l-9 5-9-5z"/></svg>',orders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5h6a2 2 0 012 2v12l-5-3-5 3V7a2 2 0 012-2z"/></svg>',promos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',subscribers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10l2.1 2.1m0-14.2l-2.1 2.1m-10 10L4.9 19.1"/></svg>',admins:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>'};
+const TABS=[['products','Products'],['orders','Orders'],['promos','Promo codes'],['subscribers','Subscribers'],['settings','Store settings'],['admins','Admin settings']];
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok(),...(opt.headers||{})}});if(r.status===401){showLogin();throw 0}return r.json()}
+function showLogin(){$('#loginBox').style.display='block';$('#dash').style.display='none';$('#side').style.display='none'}
+$('#loginForm').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#liEmail').value,password:$('#liPass').value})});const d=await r.json();if(!r.ok){$('#loginErr').textContent=d.error||'Login failed';return}localStorage.setItem('tl_token',d.token);localStorage.setItem('tl_admin',JSON.stringify({id:d.adminId,email:d.email}));me={id:d.adminId,email:d.email};boot()};
+$('#logout').onclick=()=>{localStorage.removeItem('tl_token');localStorage.removeItem('tl_admin');showLogin()};
+async function boot(){db=await api('/api/admin/data');$('#loginBox').style.display='none';$('#dash').style.display='block';$('#side').style.display='flex';render()}
+function render(){const rev=db.orders.reduce((s,o)=>s+(+o.total||0),0),low=db.products.filter(p=>p.stock<=5).length;
+$('#stats').innerHTML=[['Products',db.products.length],['Orders',db.orders.length],['Revenue',money(rev)],['Low stock',low]].map(([k,v])=>`<div class="stat"><div class="meta">${k}</div><b>${v}</b></div>`).join('');
+$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="navbtn ${tab===k?'on':''}" onclick="tab='${k}';render()">${ICON[k]||''}${l}</button>`).join('');
+({products:viewProducts,orders:viewOrders,settings:viewSettings,promos:viewPromos,subscribers:viewSubs,admins:viewAdmins})[tab]();}
+function fields(p={}){return `<div class="f2"><div><label>Name</label><input name="name" required value="${esc(p.name||'')}"></div><div><label>Category</label><input name="category" value="${esc(p.category||'Jackets')}"></div></div>
+<div class="f3"><div><label>Price (₦)</label><input name="price" type="number" required value="${p.price||''}"></div><div><label>Compare-at (₦)</label><input name="compareAt" type="number" value="${p.compareAt||''}"></div><div><label>Stock</label><input name="stock" type="number" value="${p.stock??0}"></div></div>
+<div class="f2"><div><label>Colour</label><input name="color" value="${esc(p.color||'')}"></div><div><label>Badge</label><input name="badge" value="${esc(p.badge||'')}" placeholder="Bestseller / New"></div></div>
+<label>Image URL or /img/… path</label><input name="image" value="${esc(p.image||'')}" placeholder="https://…">
+<label>Or upload from gallery</label><input type="file" accept="image/*" onchange="upImg(this)" style="padding:9px;background:#faf7f2"><div id="imgPrev">${p.image?`<img src="${esc(p.image)}" style="width:90px;height:110px;object-fit:cover;border-radius:8px;margin-top:6px">`:''}</div>
+<label>Size (one size fits all)</label><input name="sizes" value="${esc(Array.isArray(p.sizes)?p.sizes.join(', '):p.sizes||'One Size')}">
+<label>Description</label><textarea name="description" rows="3">${esc(p.description||'')}</textarea>
+<label style="text-transform:none;letter-spacing:0"><input type="checkbox" name="featured" style="width:auto" ${p.featured?'checked':''}> Featured on homepage</label>`}
+window.upImg=async inp=>{const f=inp.files[0];if(!f)return;const img=new Image();img.onload=async()=>{const c=document.createElement('canvas');const s=Math.min(1,1600/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.85);const r=await api('/api/upload',{method:'POST',body:JSON.stringify({data})});if(r.url){inp.form.image.value=r.url;document.querySelector('#imgPrev').innerHTML=`<img src="${r.url}" style="width:90px;height:110px;object-fit:cover;border-radius:8px;margin-top:6px">`}};img.src=URL.createObjectURL(f)};
+const formData=f=>{const d=Object.fromEntries(new FormData(f).entries());d.sizes=d.sizes.split(',').map(s=>s.trim()).filter(Boolean);d.featured=!!d.featured;return d};
+function viewProducts(){$('#pageTitle').textContent='Products';$('#pageSub').textContent='Your catalogue — edit, feature, or remove pieces.';
+$('#view').innerHTML=`<div class="pgrid"><div class="addtile" onclick="addP()"><span>+</span>Add product</div>
+${db.products.map(p=>`<div class="pcard"><div class="ph">${p.image?`<img src="${esc(p.image)}" alt="">`:''}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<span class="stock ${p.stock<=5?'low':''}">${p.stock<=5?'Low: ':''}${p.stock} in stock</span></div>
+<div class="bd"><div class="cat">${esc(p.category)} · ${esc(p.color||'')}</div><h4>${esc(p.name)}</h4><div class="pr">${money(p.price)}${p.compareAt>p.price?`<s>${money(p.compareAt)}</s>`:''}</div></div>
+<div class="opts"><span class="feat">Featured <label class="switch"><input type="checkbox" ${p.featured?'checked':''} onchange="togFeat('${p.id}',this.checked)"><span class="sl"></span></label></span>
+<button class="smallbtn" onclick="editP('${p.id}')">Edit</button><button class="smallbtn danger" onclick="delP('${p.id}')">Delete</button></div></div>`).join('')}</div>`;
+window.scrollTo({top:0})}
+window.togFeat=async(id,on)=>{await api('/api/products/'+id,{method:'PUT',body:JSON.stringify({featured:on})});boot()};
+window.addP=()=>{$('#view').innerHTML=`<div class="card2"><h3>Add product</h3><form id="addForm">${fields()}</form><button class="btn" onclick="document.querySelector('#addForm').requestSubmit()">Add product</button> <button type="button" class="btn ghost" onclick="render()">Cancel</button></div>`;
+$('#addForm').onsubmit=async e=>{e.preventDefault();await api('/api/products',{method:'POST',body:JSON.stringify(formData(e.target))});boot()};window.scrollTo({top:0,behavior:'smooth'})};
+window.editP=id=>{const p=db.products.find(x=>x.id===id);$('#view').innerHTML=`<div class="card2"><h3>Edit: ${esc(p.name)}</h3><form id="editForm">${fields(p)}<button class="btn">Save changes</button> <button type="button" class="btn ghost" onclick="render()">Cancel</button></form></div>`;
+$('#editForm').onsubmit=async e=>{e.preventDefault();await api('/api/products/'+id,{method:'PUT',body:JSON.stringify(formData(e.target))});boot()};window.scrollTo({top:0,behavior:'smooth'})};
+window.delP=async id=>{if(confirm('Delete this product?')){await api('/api/products/'+id,{method:'DELETE'});boot()}};
+function viewOrders(){$('#pageTitle').textContent='Orders';$('#pageSub').textContent='Track and fulfil customer orders.';
+$('#view').innerHTML=`<div class="card2"><h3>Orders (${db.orders.length})</h3>${db.orders.length?`<table class="res"><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+${db.orders.map(o=>`<tr><td data-l="Order"><b>${o.code}</b><br><span class="meta">${new Date(o.at).toLocaleString()}</span></td><td data-l="Customer">${esc(o.customer?.name||'')}<br><span class="meta">${esc(o.customer?.email||'')} ${esc(o.customer?.address||'')}</span></td><td data-l="Items">${o.items.map(i=>esc(i.name)+' ('+esc(i.size||'')+') × '+i.qty).join('<br>')}</td><td data-l="Total">${money(o.total)}${o.discount?`<br><span class="pill">−${money(o.discount)}${o.promo?' · '+esc(o.promo):''}</span>`:''}</td><td data-l="Status"><select onchange="setStatus('${o.id}',this.value)" style="width:auto;margin:0">${['New','Processing','Shipped','Delivered','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="smallbtn danger" onclick="delO('${o.id}')">Delete</button></td></tr>`).join('')}</table>`:'<p class="meta">No orders yet — they will appear here when customers check out.</p>'}</div>`}
+window.setStatus=async(id,status)=>{await api('/api/orders/'+id,{method:'PATCH',body:JSON.stringify({status})});boot()};
+window.delO=async id=>{if(confirm('Delete this order?')){await api('/api/orders/'+id,{method:'DELETE'});boot()}};
+function viewPromos(){$('#pageTitle').textContent='Promo codes';$('#pageSub').textContent='Discount codes for launches and sales — flip the switch to turn one on or off.';
+$('#view').innerHTML=`<div class="card2"><h3>Add promo code</h3><form id="promoForm" class="f3"><div><label>Code</label><input name="code" required placeholder="TWEED10"></div><div><label>Type</label><select name="type"><option value="percent">% off</option><option value="fixed">₦ fixed off</option></select></div><div><label>Value</label><input name="value" type="number" min="1" required placeholder="10"></div></form><button class="btn" onclick="document.querySelector('#promoForm').requestSubmit()">Add code</button></div>
+<div class="card2"><h3>Promo codes (${db.promos.length})</h3><table><tr><th>Code</th><th>Discount</th><th>Status</th><th></th></tr>
+${db.promos.map(pr=>`<tr><td><b>${esc(pr.code)}</b></td><td>${pr.type==='percent'?pr.value+'% off':'₦'+Number(pr.value).toLocaleString('en-NG')+' off'}</td><td><label class="switch"><input type="checkbox" ${pr.active?'checked':''} onchange="togPromo('${pr.id}')"><span class="sl"></span></label> <span class="meta" style="margin-left:8px">${pr.active?'Active':'Off'}</span></td><td><button class="smallbtn danger" onclick="delPromo('${pr.id}')">Delete</button></td></tr>`).join('')||'<tr><td>No promo codes yet.</td></tr>'}</table></div>`;
+$('#promoForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.value=+d.value;d.active=true;const r=await api('/api/promos',{method:'POST',body:JSON.stringify(d)});if(r.error)return alert(r.error);boot()};}
+window.togPromo=async id=>{const pr=db.promos.find(x=>x.id===id);await api('/api/promos/'+id,{method:'PUT',body:JSON.stringify({active:!pr.active})});boot()};
+window.delPromo=async id=>{if(confirm('Delete this promo code?')){await api('/api/promos/'+id,{method:'DELETE'});boot()}};
+function viewSubs(){$('#pageTitle').textContent='Subscribers';$('#pageSub').textContent='Everyone who joined the TWEEDLINE list.';
+$('#view').innerHTML=`<div class="card2"><h3>Newsletter subscribers (${db.subscribers.length})</h3><table><tr><th>Email</th><th>Joined</th><th></th></tr>${db.subscribers.map(s=>`<tr><td>${esc(s.email)}</td><td>${new Date(s.at).toLocaleDateString()}</td><td><button class="smallbtn danger" onclick="delS('${s.id}')">Remove</button></td></tr>`).join('')||'<tr><td>No subscribers yet.</td></tr>'}</table></div>`}
+window.delS=async id=>{await api('/api/subscribers/'+id,{method:'DELETE'});boot()};
+function viewSettings(){const s=db.settings;$('#pageTitle').textContent='Store settings';$('#pageSub').textContent='Edit every text, link and the site-wide sale.';
+const F=[['storeName','Store name'],['tagline','Tagline'],['announcement','Announcement bar'],['heroTitle','Hero title'],['heroSub','Hero subtitle'],['heroImage','Hero image URL'],['about','About text'],['contactEmail','Contact email'],['phone','Phone'],['instagram','Instagram URL'],['tiktok','TikTok URL'],['shippingNote','Shipping note'],['paymentNote','Payment note']];
+$('#view').innerHTML=`<div class="card2"><h3>Store settings</h3><form id="setForm">${F.map(([k,l])=>`<label>${l}</label><input name="${k}" value="${esc(s[k]||'')}">`).join('')}
+<label style="text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" name="saleActive" style="width:auto" ${s.saleActive?'checked':''}> Site-wide sale active (discounts every product on the storefront)</label>
+<div class="f2"><div><label>Sale % off</label><input name="salePercent" type="number" min="0" max="90" value="${s.salePercent||''}"></div></div>
+<button class="btn">Save settings</button></form></div>`;
+$('#setForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.saleActive=!!e.target.saleActive.checked;d.salePercent=+d.salePercent||0;await api('/api/settings',{method:'PUT',body:JSON.stringify(d)});alert('Settings saved — refresh the storefront to see changes.');boot()};}
+function viewAdmins(){
+$('#pageTitle').textContent='Admin settings';$('#pageSub').textContent='Manage who can run the studio — add teammates, change passwords.';
+$('#view').innerHTML=`<div class="card2"><h3>Admins (${db.admins.length})</h3><table><tr><th>Email</th><th>Added</th><th></th></tr>
+${db.admins.map(a=>`<tr><td><b>${esc(a.email)}</b>${a.id===me.id?' <span class="pill">You</span>':''}</td><td class="meta">${a.createdAt?new Date(a.createdAt).toLocaleDateString():'—'}</td><td style="white-space:nowrap"><button class="smallbtn" onclick="chgP('${a.id}')">Change password</button>${a.id!==me.id?` <button class="smallbtn danger" onclick="delA('${a.id}')">Remove</button>`:''}</td></tr>`).join('')}</table></div>
+<div class="card2"><h3>Add new admin</h3><form id="adminForm" class="f2"><div><label>Email</label><input name="email" type="email" required placeholder="teammate@tweedline.com"></div><div><label>Password (6+ chars)</label><input name="password" type="password" required minlength="6"></div></form><button class="btn" onclick="document.querySelector('#adminForm').requestSubmit()">Add admin</button></div>`;
+$('#adminForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=await api('/api/admins',{method:'POST',body:JSON.stringify(d)});if(r.error)return alert(r.error);boot()};}
+window.chgP=async id=>{const a=db.admins.find(x=>x.id===id);const pw=prompt(`New password for ${a.email} (6+ characters):`);if(!pw)return;if(pw.length<6)return alert('Password must be 6+ characters');const r=await api('/api/admins/'+id,{method:'PUT',body:JSON.stringify({password:pw})});if(r.error)return alert(r.error);alert('Password updated.')};
+window.delA=async id=>{if(confirm('Remove this admin?')){const r=await api('/api/admins/'+id,{method:'DELETE'});if(r.error)return alert(r.error);boot()}};
+document.addEventListener('mousemove',e=>{document.querySelectorAll('.stat').forEach(el=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;if(Math.abs(x)<1.2&&Math.abs(y)<1.6){el.style.transform=`translateY(-6px) rotateX(${-y*6}deg) rotateY(${x*8}deg) scale(1.02)`}else if(el.style.transform){el.style.transform=''}})});
+try{me=JSON.parse(localStorage.getItem('tl_admin')||'{}')}catch{}
+if(tok())boot();else showLogin();
+</script></body></html>
