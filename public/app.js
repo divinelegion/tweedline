@@ -3,7 +3,16 @@ const $=s=>document.querySelector(s),money=n=>'₦'+Number(n).toLocaleString('en
 const saveCart=()=>localStorage.setItem('tl_cart',JSON.stringify(cart));
 const eff=p=>{let x=+p.price||0;if(settings.saleActive&&+settings.salePercent>0)x*=1-(+settings.salePercent)/100;return Math.round(x)};
 async function load(){const opt={cache:'no-store'};const [p,s]=await Promise.all([fetch('/api/products',{...opt}).then(r=>r.json()),fetch('/api/settings',{...opt}).then(r=>r.json())]);products=p;settings=s;apply();renderCats();render();}
-function apply(){$('#announce').textContent=settings.announcement;$('#heroTitle').innerHTML=(settings.heroTitle||'TWEED FEMME').replace(' ','<br>');$('#heroSub').textContent=settings.heroSub;$('#heroImg').src=settings.heroImage;$('#femmeImg').src=settings.heroImage;$('#aboutText').textContent=settings.about;$('#footAbout').textContent=settings.about;$('#shipNote').textContent=settings.shippingNote;$('#payNote').textContent=settings.paymentNote;$('#shipNote2').textContent=settings.shippingNote;$('#ig').href=settings.instagram||'#';$('#tt').href=settings.tiktok||'#';$('#contact').textContent=settings.contactEmail||'';$('#yr').textContent=new Date().getFullYear();document.title=settings.storeName+' — '+settings.tagline;}
+const HERO_FONTS={'Inter Bold':{f:"'Inter',sans-serif",w:800},'Space Grotesk':{f:"'Space Grotesk',sans-serif",w:600},Inter:{f:"'Inter',sans-serif",w:400},'Bebas Neue':{f:"'Bebas Neue',sans-serif",w:400},'Playfair Display':{f:"'Playfair Display',serif",w:700}};
+function apply(){$('#announce').textContent=settings.announcement;{const t=(settings.heroTitle||'TWEED FEMME');const i=t.indexOf(' ');const a=i<0?t:t.slice(0,i),b=i<0?'':t.slice(i+1).replace(/ /g,'<br>');$('#heroTitle').innerHTML=settings.heroFont==='Inter Bold'?a+'<br><span class="hl">'+b+'</span>':a+'<br>'+b;}$('#heroSub').textContent=settings.heroSub;
+const hv=document.querySelector('.hero-visual');
+if(settings.heroImage){hv.style.display='';$('#heroImg').src=settings.heroImage;$('#femmeImg').src=settings.heroImage}else{hv.style.display='none'}
+const hf=HERO_FONTS[settings.heroFont];if(hf){$('#heroTitle').style.fontFamily=hf.f;$('#heroTitle').style.fontWeight=hf.w;$('#heroTitle').dataset.font=settings.heroFont;const it=$('#introTag');const bw=document.querySelector('.bil-word');if(it)it.style.fontFamily=hf.f;if(bw){bw.style.fontFamily=hf.f;bw.style.fontWeight=hf.w}}
+const it=$('#introTag');if(it&&settings.introTag)it.textContent=settings.introTag.toUpperCase();
+$('#aboutText').textContent=settings.about;$('#footAbout').textContent=settings.about;$('#shipNote').textContent=settings.shippingNote;$('#payNote').textContent=settings.paymentNote;$('#shipNote2').textContent=settings.shippingNote;
+const soc=(Array.isArray(settings.socials)?settings.socials:[]).filter(s=>s.visible!==false&&s.url&&s.name);
+$('#socials').innerHTML=soc.length?soc.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join('<br>'):'<a href="#contact">Follow us</a>';
+$('#contact').textContent=settings.contactEmail||'';$('#yr').textContent=new Date().getFullYear();document.title=settings.storeName+' — '+settings.tagline;}
 function renderCats(){const cats=['All',...new Set(products.map(p=>p.category))];$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c.replace(/'/g,"\\'")}';shown=12;renderCats();render()">${c}</button>`).join('')}
 let shown=12;
 function render(){const list=products.filter(p=>cat==='All'||p.category===cat);const vis=list.slice(0,shown);

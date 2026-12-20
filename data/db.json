@@ -3,19 +3,33 @@
     "storeName": "TWEEDLINE",
     "tagline": "Timeless Confidence",
     "announcement": "Introducing “The Tweed Femme” — now live. Nationwide delivery across Nigeria.",
-    "heroTitle": "TWEED FEMME",
+    "heroTitle": "TWEED LADY",
     "heroSub": "Tweed tailoring for her and him — designed for timeless confidence.",
     "heroImage": "/img/cell-31.jpg",
     "about": "TWEEDLINE creates considered tailoring in rich tweeds and timeless silhouettes — made to be worn, loved and lived in, season after season.",
     "currency": "₦",
     "contactEmail": "hello@tweedline.ng",
     "phone": "",
-    "instagram": "https://instagram.com/tweedline.ng",
+    "instagram": "",
     "tiktok": "https://tiktok.com/",
     "paymentNote": "Bank transfer / card on checkout, or pay on delivery where available.",
-    "shippingNote": "Dispatched in 2–4 business days. Nationwide delivery across Nigeria.",
+    "shippingNote": "Dispatched in 1–5 business days. Nationwide delivery across Nigeria.",
     "saleActive": false,
-    "salePercent": 0
+    "salePercent": 0,
+    "introTag": "Timeless Confidence",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": "https://instagram.com/",
+        "visible": false
+      },
+      {
+        "name": "TikTok",
+        "url": "https://tiktok.com/",
+        "visible": true
+      }
+    ],
+    "heroFont": "Inter Bold"
   },
   "products": [
     {

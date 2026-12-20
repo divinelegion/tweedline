@@ -148,13 +148,49 @@ window.delPromo=async id=>{if(confirm('Delete this promo code?')){await api('/ap
 function viewSubs(){$('#pageTitle').textContent='Subscribers';$('#pageSub').textContent='Everyone who joined the TWEEDLINE list.';
 $('#view').innerHTML=`<div class="card2"><h3>Newsletter subscribers (${db.subscribers.length})</h3><table><tr><th>Email</th><th>Joined</th><th></th></tr>${db.subscribers.map(s=>`<tr><td>${esc(s.email)}</td><td>${new Date(s.at).toLocaleDateString()}</td><td><button class="smallbtn danger" onclick="delS('${s.id}')">Remove</button></td></tr>`).join('')||'<tr><td>No subscribers yet.</td></tr>'}</table></div>`}
 window.delS=async id=>{await api('/api/subscribers/'+id,{method:'DELETE'});boot()};
-function viewSettings(){const s=db.settings;$('#pageTitle').textContent='Store settings';$('#pageSub').textContent='Edit every text, link and the site-wide sale.';
-const F=[['storeName','Store name'],['tagline','Tagline'],['announcement','Announcement bar'],['heroTitle','Hero title'],['heroSub','Hero subtitle'],['heroImage','Hero image URL'],['about','About text'],['contactEmail','Contact email'],['phone','Phone'],['instagram','Instagram URL'],['tiktok','TikTok URL'],['shippingNote','Shipping note'],['paymentNote','Payment note']];
-$('#view').innerHTML=`<div class="card2"><h3>Store settings</h3><form id="setForm">${F.map(([k,l])=>`<label>${l}</label><input name="${k}" value="${esc(s[k]||'')}">`).join('')}
+const HERO_FONTS=['Inter Bold','Space Grotesk','Inter','Bebas Neue','Playfair Display'];
+let socialDraft=[];
+function viewSettings(){const s=db.settings;socialDraft=Array.isArray(s.socials)?JSON.parse(JSON.stringify(s.socials)):[];$('#pageTitle').textContent='Store settings';$('#pageSub').textContent='Edit every text, the hero, the intro, fonts and your social links.';
+const F=[['storeName','Store name'],['tagline','Tagline (small text under logo)'],['announcement','Announcement bar'],['heroTitle','Hero title'],['heroSub','Hero subtitle'],['about','About text'],['contactEmail','Contact email'],['phone','Phone'],['shippingNote','Shipping note'],['paymentNote','Payment note']];
+$('#view').innerHTML=`
+<div class="card2"><h3>Hero</h3>
+<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+<div style="width:220px;flex-shrink:0"><label>Current hero image</label>
+<div id="heroPrev" style="border:1px solid var(--line);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f5ede0">${s.heroImage?`<img src="${esc(s.heroImage)}" style="width:100%;height:100%;object-fit:cover">`:'<span class="meta">No image</span>'}</div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+<label class="btn" style="cursor:pointer;margin:0">Upload<input type="file" accept="image/*" id="heroFile" style="display:none"></label>
+<button type="button" class="smallbtn danger" id="heroRemove">Remove</button></div></div>
+<div style="flex:1;min-width:260px">
+<label>Or paste an image URL</label><input id="heroUrl" value="${esc(s.heroImage||'')}" placeholder="/img/... or https://...">
+<label>Hero font</label><select id="heroFont">${HERO_FONTS.map(f=>`<option ${s.heroFont===f?'selected':''}>${f}</option>`).join('')}</select>
+<p class="meta">Removing the hero image hides the hero photo entirely — the title and text remain.</p></div></div></div>
+<div class="card2"><h3>Intro</h3>
+<label>Intro tagline (the slide-through under the logo)</label><input id="introTag" value="${esc(s.introTag||'TIMELESS CONFIDENCE')}" maxlength="60">
+<p class="meta">Shown in the opening animation, in capitals. Leave blank to keep the default “TIMELESS CONFIDENCE”.</p></div>
+<div class="card2"><h3>Social links (shown at the bottom of the page)</h3>
+<div id="socialList"></div>
+<button type="button" class="smallbtn" id="addSocial">+ Add social link</button>
+<p class="meta">Untick “Visible” to hide a link from the page footer without deleting it.</p></div>
+<div class="card2"><h3>Store text</h3><form id="setForm">${F.map(([k,l])=>`<label>${l}</label><input name="${k}" value="${esc(s[k]||'')}">`).join('')}
 <label style="text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" name="saleActive" style="width:auto" ${s.saleActive?'checked':''}> Site-wide sale active (discounts every product on the storefront)</label>
 <div class="f2"><div><label>Sale % off</label><input name="salePercent" type="number" min="0" max="90" value="${s.salePercent||''}"></div></div>
 <button class="btn">Save settings</button></form></div>`;
-$('#setForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.saleActive=!!e.target.saleActive.checked;d.salePercent=+d.salePercent||0;await api('/api/settings',{method:'PUT',body:JSON.stringify(d)});alert('Settings saved — refresh the storefront to see changes.');boot()};}
+renderSocials();
+$('#addSocial').onclick=()=>{socialDraft.push({name:'',url:'',visible:true});renderSocials()};
+window.delSocial=i=>{socialDraft.splice(i,1);renderSocials()};
+window.upSocial=(i,k,v)=>{if(k==='visible')socialDraft[i].visible=v;else socialDraft[i][k]=v};
+$('#heroRemove').onclick=()=>{db.settings.heroImage='';$('#heroPrev').innerHTML='<span class="meta">No image</span>';$('#heroUrl').value='';saveSettings(true)};
+$('#heroFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=async()=>{const MAX=1400;let w=img.width,h=img.height;const sc=Math.min(1,MAX/Math.max(w,h));w=Math.round(w*sc);h=Math.round(h*sc);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const dataURL=c.toDataURL('image/jpeg',.85);const r=await api('/api/upload',{method:'POST',body:JSON.stringify({data:dataURL})});if(r.error)return alert(r.error);db.settings.heroImage=r.url;$('#heroUrl').value=r.url;$('#heroPrev').innerHTML=`<img src="${r.url}" style="width:100%;height:100%;object-fit:cover">`;saveSettings(true)};img.src=rd.result};rd.readAsDataURL(f)};
+$('#setForm').onsubmit=e=>{e.preventDefault();saveSettings()};
+async function saveSettings(quiet){const d=Object.fromEntries(new FormData($('#setForm')));d.saleActive=$('#setForm').saleActive.checked;d.salePercent=+d.salePercent||0;
+d.heroImage=$('#heroUrl').value.trim();d.heroFont=$('#heroFont').value;d.introTag=$('#introTag').value.trim();
+d.socials=socialDraft.map(x=>({name:x.name.trim(),url:x.url.trim(),visible:x.visible!==false})).filter(x=>x.name||x.url);
+const r=await api('/api/settings',{method:'PUT',body:JSON.stringify(d)});if(r.error)return alert(r.error);db.settings=r;if(!quiet)alert('Settings saved — refresh the storefront to see changes.')}}
+function renderSocials(){$('#socialList').innerHTML=socialDraft.length?socialDraft.map((s,i)=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+<input placeholder="Name (e.g. Instagram)" value="${esc(s.name)}" oninput="upSocial(${i},'name',this.value)" style="flex:1">
+<input placeholder="https://..." value="${esc(s.url)}" oninput="upSocial(${i},'url',this.value)" style="flex:2">
+<label style="text-transform:none;letter-spacing:0;font-size:12px;white-space:nowrap"><input type="checkbox" ${s.visible!==false?'checked':''} onchange="upSocial(${i},'visible',this.checked)" style="width:auto"> Visible</label>
+<button type="button" class="smallbtn danger" onclick="delSocial(${i})">✕</button></div>`).join(''):'<p class="meta">No social links yet.</p>'}
 function viewAdmins(){
 $('#pageTitle').textContent='Admin settings';$('#pageSub').textContent='Manage who can run the studio — add teammates, change passwords.';
 $('#view').innerHTML=`<div class="card2"><h3>Admins (${db.admins.length})</h3><table><tr><th>Email</th><th>Added</th><th></th></tr>

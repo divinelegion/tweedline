@@ -52,6 +52,8 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 /* Hero */
 .hero{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;gap:clamp(1rem,2.5vw,2rem);max-width:var(--container);margin-inline:auto;min-height:calc(100svh - var(--header-h));padding:clamp(1rem,3vw,2rem) var(--gutter) clamp(2rem,5vw,3.5rem)}
 .hero-wordmark{grid-column:1/-1;grid-row:1;font-size:clamp(4.5rem,20vw,20rem);font-weight:700;line-height:.82;letter-spacing:-.075em;z-index:2;pointer-events:none}
+.hero-wordmark[data-font="Inter Bold"]{letter-spacing:-.065em}
+.hero-wordmark .hl{display:inline-block;margin-left:-.031em}
 .hero-visual{grid-column:6/-1;grid-row:1/4;position:relative;min-height:60svh;overflow:hidden;background:var(--stone)}
 .hero-visual img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
 .hero-caption{position:absolute;left:1rem;bottom:1rem;margin:0;padding:.35rem .6rem;background:var(--off-white);font:600 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
