@@ -2,3 +2,4 @@ node_modules/
 certs/
 .video-tools/
 *.mp4
+data/db.json

@@ -151,7 +151,7 @@ window.delS=async id=>{await api('/api/subscribers/'+id,{method:'DELETE'});boot(
 const HERO_FONTS=['Inter Bold','Space Grotesk','Inter','Bebas Neue','Playfair Display'];
 let socialDraft=[];
 function viewSettings(){const s=db.settings;socialDraft=Array.isArray(s.socials)?JSON.parse(JSON.stringify(s.socials)):[];$('#pageTitle').textContent='Store settings';$('#pageSub').textContent='Edit every text, the hero, the intro, fonts and your social links.';
-const F=[['storeName','Store name'],['tagline','Tagline (small text under logo)'],['announcement','Announcement bar'],['heroTitle','Hero title'],['heroSub','Hero subtitle'],['about','About text'],['contactEmail','Contact email'],['phone','Phone'],['shippingNote','Shipping note'],['paymentNote','Payment note']];
+const F=[['storeName','Store name'],['tagline','Tagline (small text under logo)'],['announcement','Announcement bar'],['heroTitle','Hero title'],['heroSub','Hero subtitle'],['about','About text'],['contactEmail','Contact email'],['phone','Phone'],['shippingNote','Shipping note'],['paymentNote','Payment note'],['paystackKey','Paystack secret key (sk_live_… or sk_test_…)']];
 $('#view').innerHTML=`
 <div class="card2"><h3>Hero</h3>
 <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">

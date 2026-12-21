@@ -37,7 +37,7 @@ const handler=async(req,res)=>{
  try{
   if(p.startsWith('/api/')){
    if(req.method==='GET'&&p==='/api/products')return send(res,200,db.products);
-   if(req.method==='GET'&&p==='/api/settings')return send(res,200,db.settings);
+   if(req.method==='GET'&&p==='/api/settings'){const {paystackKey,...pub}=db.settings;return send(res,200,{...pub,hasPaystack:!!paystackKey})}
    if(req.method==='POST'&&p==='/api/newsletter'){const b=await body(req);if(b.email&&!db.subscribers.find(s=>s.email===b.email)){db.subscribers.push({id:id(),email:b.email,at:new Date().toISOString()});save()}return send(res,200,{ok:true})}
    if(req.method==='GET'&&p==='/api/promos/active')return send(res,200,db.promos.filter(x=>x.active).map(x=>({code:x.code,type:x.type,value:x.value})));
 if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const pr=db.promos.find(x=>x.code.toUpperCase()===String(b.code||'').trim().toUpperCase()&&x.active);
@@ -55,6 +55,24 @@ if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const
  disc=Math.min(disc,sub);
      const o={id:id(),code:'TL-'+Math.floor(1000+Math.random()*9000),at:new Date().toISOString(),status:'New',customer:b.customer||{},items:b.items.map(i=>({...i,price:effPrice(db.products.find(x=>x.id===i.id)||{}),name:db.products.find(x=>x.id===i.id)?.name||'Item'})),subtotal:Math.round(sub*100)/100,discount:Math.round(disc*100)/100,promo:promoCode,total:Math.round((sub-disc)*100)/100};
      o.items.forEach(i=>{const pr=db.products.find(x=>x.id===i.id);if(pr)pr.stock=Math.max(0,pr.stock-i.qty)});db.orders.unshift(o);save();return send(res,201,o)}
+ const pay=pth=>new Promise(r=>{const key=db.settings.paystackKey||process.env.PAYSTACK_SECRET_KEY||'';if(!key)return r({status:false,message:'Paystack secret key not set'});
+ const rq=require('https').request({hostname:'api.paystack.co',path:pth,method:'GET',headers:{Authorization:'Bearer '+key}},rs=>{let d='';rs.on('data',c=>d+=c);rs.on('end',()=>{try{r(JSON.parse(d))}catch{r({status:false,message:'Bad Paystack response'})}})});
+ rq.on('error',e=>r({status:false,message:e.message}));rq.end()});
+ const payPost=data=>new Promise(r=>{const key=db.settings.paystackKey||process.env.PAYSTACK_SECRET_KEY||'';if(!key)return r({status:false,message:'Paystack secret key not set'});
+ const body=JSON.stringify(data);const rq=require('https').request({hostname:'api.paystack.co',path:'/transaction/initialize',method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Content-Length':Buffer.byteLength(body)}},rs=>{let d='';rs.on('data',c=>d+=c);rs.on('end',()=>{try{r(JSON.parse(d))}catch{r({status:false,message:'Bad Paystack response'})}})});
+ rq.on('error',e=>r({status:false,message:e.message}));rq.write(body);rq.end()});
+ if(req.method==='POST'&&p==='/api/paystack/init'){const b=await body(req);const o=db.orders.find(x=>x.code===String(b.code||'').trim());
+ if(!o)return send(res,404,{error:'Order not found'});if(!+o.total)return send(res,400,{error:'Nothing to pay'});
+ const r2=await payPost({email:o.customer.email||'customer@example.com',amount:Math.round(o.total*100),reference:o.code,callback_url:`http://${req.headers.host}/pay/done`,metadata:{order:o.code}});
+ if(!r2.status)return send(res,400,{error:r2.message||'Paystack error'});
+ return send(res,200,{authorization_url:r2.data.authorization_url,access_code:r2.data.access_code,reference:r2.data.reference})}
+ if(p==='/pay/done'){const ref=String(u.searchParams.get('reference')||'').trim();
+ const r2=ref?await pay('/transaction/verify/'+encodeURIComponent(ref)):{status:false};
+ const ok=r2.status&&r2.data&&r2.data.status==='success';
+ const o=db.orders.find(x=>x.code.toUpperCase()===ref.toUpperCase());
+ if(o){o.status=ok?'Paid':'Payment failed';o.paystack={reference:ref,status:(r2.data&&r2.data.status)||null,at:new Date().toISOString()};save()}
+ const dest=o?`/thanks.html?code=${encodeURIComponent(o.code)}`:'/?paid=0';
+ send(res,200,`<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="3;url=${dest}"><body style="font-family:Inter,sans-serif;background:#faf6ef;color:#3b2113;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center"><div><h1 style="font-size:1.6rem">${ok?'Payment received':'Payment not completed'}</h1><p>${o?`Order ${o.code} — ${ok?'marked paid':'not marked paid'}. Taking you to your order…`:'No matching order found.'}</p></div></body>`)}
    if(req.method==='POST'&&p==='/api/admin/login'){const b=await body(req);const a=db.admins.find(x=>x.email.toLowerCase()===String(b.email||'').trim().toLowerCase());if(a&&hash(b.password||'',a.salt)===a.hash)return send(res,200,{token:token(a.id),adminId:a.id,email:a.email});return send(res,401,{error:'Invalid email or password'})}
    const myId=authed(req);
 if(!myId)return send(res,401,{error:'Admin login required'});

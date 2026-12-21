@@ -55,7 +55,14 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 .hero-wordmark[data-font="Inter Bold"]{letter-spacing:-.065em}
 .hero-wordmark .hl{display:inline-block;margin-left:-.031em}
 .hero-visual{grid-column:6/-1;grid-row:1/4;position:relative;min-height:60svh;overflow:hidden;background:var(--stone)}
-.hero-visual img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.hero-pan{position:absolute;inset:0;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:6px;will-change:transform}
+.hp-cell{position:relative;overflow:hidden}
+.hp-cell .hp-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hp-cell .hp-layer.is-on{opacity:1}
+.hp-slot--big{grid-column:1;grid-row:1/3}
+.hp-slot--sm1{grid-column:2;grid-row:1}
+.hp-slot--sm2{grid-column:2;grid-row:2}
 .hero-caption{position:absolute;left:1rem;bottom:1rem;margin:0;padding:.35rem .6rem;background:var(--off-white);font:600 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .hero-meta{grid-column:1/6;grid-row:3;align-self:end;display:grid;gap:1.25rem;max-width:28rem;z-index:2}
 .hero-sub{margin:0;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.6;color:var(--muted)}
@@ -191,3 +198,9 @@ footer{border-top:1px solid var(--line);padding:3rem var(--gutter) 2rem}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important}
 }
+/* Floating bag button */
+.fab{position:fixed;right:1rem;bottom:1.25rem;z-index:60;width:56px;height:56px;border-radius:50%;border:none;background:var(--obsidian);color:var(--off-white);font-size:1.35rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(59,33,19,.35);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab.pop{animation:fabPop .35s ease}
+@keyframes fabPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.fab-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--obsidian);font:700 .7rem var(--sans);display:grid;place-items:center}

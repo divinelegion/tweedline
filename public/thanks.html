@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you — TWEEDLINE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.thanks-page{min-height:80svh;display:grid;place-items:center;padding:4rem var(--gutter);text-align:center}
+.thanks-inner{max-width:34rem;display:grid;gap:1.25rem;justify-items:center}
+.thanks-mark{font:600 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.thanks-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:0;color:var(--obsidian)}
+.thanks-msg{font-size:1.05rem;line-height:1.65;color:var(--muted);margin:0}
+.thanks-card{border:1px solid var(--line);background:var(--off-white);padding:1.5rem 2rem;display:grid;gap:.5rem;min-width:min(22rem,100%)}
+.thanks-card .row{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
+.thanks-card .row b{color:var(--obsidian)}
+.thanks-actions{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+.thanks-note{font-size:.85rem;color:var(--muted)}
+</style></head><body>
+<div class="topbar" id="announce"></div>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="/"><b>TWEEDLINE</b><small>Timeless Confidence</small></a>
+<div class="navright"><a class="cartbtn" href="/">← Back to shop</a></div>
+</div></header>
+
+<main class="thanks-page"><div class="thanks-inner">
+<p class="thanks-mark">✦ Thank you for shopping ✦</p>
+<h1 class="thanks-title" id="thanksTitle">We've got your order</h1>
+<p class="thanks-msg" id="thanksMsg">Your pieces are being prepared with care. A confirmation is on its way to your email — we'll let you know the moment they ship.</p>
+<div class="thanks-card" id="thanksCard" hidden>
+<div class="row"><span>Order</span><b id="tCode">—</b></div>
+<div class="row"><span>Total</span><b id="tTotal">—</b></div>
+<div class="row"><span>Status</span><b id="tStatus">—</b></div>
+</div>
+<div class="thanks-actions">
+<a class="btn btn--primary" href="/">Continue shopping</a>
+<a class="btn btn--ghost" id="tOrderLink" href="/" hidden>View order</a>
+</div>
+<p class="thanks-note">Questions? Reach us at <span id="tContact"></span> — dispatch within 2–4 business days.</p>
+</div></main>
+
+<script>
+const $=s=>document.querySelector(s),money=n=>'₦'+Number(n).toLocaleString('en-NG');
+(async()=>{try{const s=await fetch('/api/settings',{cache:'no-store'}).then(r=>r.json());$('#announce').textContent=s.announcement||'';$('#tContact').textContent=s.contactEmail||''}catch{}
+const code=new URLSearchParams(location.search).get('code');
+if(!code)return;
+try{const o=await fetch('/api/order/'+encodeURIComponent(code),{cache:'no-store'}).then(r=>r.json());
+if(o.error)return;
+$('#thanksCard').hidden=false;$('#tCode').textContent=o.code;$('#tTotal').textContent=money(o.total);
+$('#tStatus').textContent=o.status==='Paid'?'Paid ✓':o.status;
+$('#thanksTitle').textContent='Thank you, '+(o.customer?.name?.split(' ')[0]||'friend')+'!';
+if(o.status==='Paid'){$('#thanksMsg').textContent='Payment received — your order '+o.code+' is confirmed and being prepared. A confirmation is on its way to your email.'}else{$('#thanksMsg').textContent=o.status==='Payment failed'?'Your payment did not go through — you can pay from the order page or contact us.':'We will be in touch to confirm your order shortly.'}
+const l=$('#tOrderLink');l.hidden=false;l.href='/order/'+encodeURIComponent(o.code);
+}catch{}})();
+</script></body></html>

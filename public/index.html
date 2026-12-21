@@ -1,21 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TWEEDLINE — Timeless Confidence</title><meta name="description" content="TWEEDLINE women's tweed tailoring. The Tweed Femme collection.">
+<title>TWEEDLINE — Timeless Confidence</title><meta name="description" content="TWEEDLINE tweed tailoring for him and her — long-sleeve, short-sleeve and Lady collections.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Bebas+Neue&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css"></head><body>
 
-<div class="brand-intro-loader" id="intro"><div class="bil-stack"><div class="bil-word">TWEEDLINE</div><div class="bil-tag" id="introTag">TIMELESS CONFIDENCE</div></div></div>
+<div class="brand-intro-loader" id="intro"><div class="bil-stack"><div class="bil-word" id="introBrand">TWEEDLINE</div><div class="bil-tag" id="introTag">TIMELESS CONFIDENCE</div></div></div>
 
 <div class="topbar" id="announce"></div>
 <header class="site-header"><div class="header-inner">
-<a class="logo" href="/"><b>TWEEDLINE</b><small>Timeless Confidence</small></a>
-<nav class="links" aria-label="Primary"><a href="#shop">Shop</a><a href="#femme">The Femme</a><a href="#about">About</a></nav>
+<a class="logo" href="/"><b id="brandTop">TWEEDLINE</b><small id="brandTopTag">Timeless Confidence</small></a>
+<nav class="links" aria-label="Primary"><a href="#shop">Shop</a><a href="#femme">The Lady</a><a href="#about">About</a></nav>
 <div class="navright"><button class="cartbtn" id="openCart">Bag <span id="cartCount">0</span></button></div>
 </div></header>
 
 <section class="hero">
-<h1 class="hero-wordmark" id="heroTitle">TWEED<br>FEMME</h1>
-<div class="hero-visual"><img id="heroImg" alt="The Tweed Femme collection"><p class="hero-caption">The Tweed Femme</p></div>
+<h1 class="hero-wordmark" id="heroTitle">TWEED<br>LADY</h1>
+<div class="hero-visual" id="heroVisual"><div class="hero-pan" id="heroPan"></div><p class="hero-caption" id="heroCaption">The Collection</p></div>
 <div class="hero-meta"><p class="hero-sub" id="heroSub"></p>
 <div class="hero-actions"><a class="btn btn--primary" href="#shop">Shop the collection</a><a class="btn btn--ghost" href="#femme">The signature piece</a></div></div>
 </section>
@@ -23,14 +23,14 @@
 <div class="trustbar"><div class="trust"><div>Nationwide delivery across Nigeria</div><div>Women &amp; men — one size fits all</div><div>Designed to be lived in</div></div></div>
 
 <section class="statement rv"><p class="eyebrow">Our philosophy</p>
-<p class="statement-text">Tailoring that outlives the season. Tweed, cut and finished to be worn for years — not for the feed.</p></section>
+<p class="statement-text">To redefine how people see and wear Tweed — pieces that feel modern, stylish and versatile, while maintaining the character and quality that makes Tweed special.</p></section>
 
 <main class="wrap" id="shop">
 <div class="section-heading rv"><p class="sh-index">01 — Shop</p><h2 class="sh-title">The Collection</h2><p class="sh-note">Considered tweeds, sculpted tailoring and pieces made to be worn season after season.</p></div>
 <div class="chips" id="chips"></div><div class="grid" id="grid"></div></main>
 
-<section class="wrap femme" id="femme"><div class="split rv"><img id="femmeImg" alt="The Tweed Femme jacket">
-<div class="txt"><span class="eyebrow">Signature piece</span><h2>“The Tweed Femme”</h2>
+<section class="wrap femme" id="femme"><div class="split rv"><img id="femmeImg" alt="The Tweed Lady jacket">
+<div class="txt"><span class="eyebrow">Signature piece</span><h2>“The Tweed Lady”</h2>
 <p>Designed for the woman who embraces timeless confidence. Covered buttons, flap pockets and a sculpted waist — our signature fitted jacket, in sunshine yellow tweed.</p>
 <div><a class="btn btn--primary" href="#shop">Shop jackets</a></div></div></div></section>
 
@@ -40,15 +40,16 @@
 <form id="newsForm"><input type="email" required placeholder="Your email for early drops" id="newsEmail" aria-label="Email"><button class="btn btn--primary" type="submit">Join the list</button></form>
 <p class="meta" id="newsMsg"></p></div></section>
 
-<footer><div class="foot"><div><a class="logo" href="/"><b>TWEEDLINE</b><small>Timeless Confidence</small></a><p id="footAbout"></p></div>
-<div><h4>Shop</h4><a href="#shop">All pieces</a><br><a href="#femme">The Tweed Femme</a><br><a href="#shop">Jackets &amp; coats</a></div>
+<footer><div class="foot"><div><a class="logo" href="/"><b id="brandFoot">TWEEDLINE</b><small id="brandFootTag">Timeless Confidence</small></a><p id="footAbout"></p></div>
+<div><h4>Shop</h4><a href="#shop">All pieces</a><br><a href="#femme">The Tweed Lady</a><br><a href="#shop">Jackets &amp; coats</a></div>
 <div><h4>Help</h4><span id="shipNote"></span><br><span id="payNote"></span></div>
 <div><h4>Connect</h4><span id="socials"></span><br><span id="contact"></span></div></div>
-<p class="foot-note">© <span id="yr"></span> TWEEDLINE. All rights reserved.</p></footer>
+<p class="foot-note">© <span id="yr"></span> <span id="brandCopy">TWEEDLINE</span>. All rights reserved.</p></footer>
 
 <div class="drawer" id="drawer"><div class="panel"><button class="btn btn--ghost" id="closeCart">← Continue shopping</button>
 <h3>Your Bag</h3><div id="cartLines"></div><div class="msg" id="orderMsg"></div>
 <form id="checkout"><input required id="coName" placeholder="Full name" aria-label="Full name"><input required id="coEmail" type="email" placeholder="Email" aria-label="Email"><input id="coPhone" placeholder="Phone (optional)" aria-label="Phone"><textarea id="coAddr" rows="3" placeholder="Delivery address" aria-label="Delivery address"></textarea>
 <input id="coPromo" placeholder="Promo code (optional)" aria-label="Promo code"><p class="meta" id="promoMsg"></p>
 <p class="meta" id="shipNote2"></p><button class="btn btn--primary btn--block" id="placeBtn">Place order</button></form></div></div>
-<script src="/app.js?v=13"></script></body></html>
+<button class="fab" id="fab" aria-label="Open bag">🛍<span class="fab-count" id="fabCount">0</span></button>
+<script src="/app.js?v=35"></script></body></html>
