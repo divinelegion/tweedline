@@ -1,7 +1,11 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const PORT=process.env.PORT||3000, ROOT=__dirname, PUB=path.join(ROOT,'public'), DATA=path.join(ROOT,'data','db.json');
-const DATA_DIR=process.env.DATA_DIR||(process.env.RENDER?'/data':path.join(ROOT,'data'));
+function pickDataDir(){const cands=[process.env.DATA_DIR,process.env.RENDER?'/data':null,path.join(ROOT,'data')].filter(Boolean);
+ for(const c of cands){try{fs.mkdirSync(c,{recursive:true});fs.accessSync(c,fs.constants.W_OK);return c}catch(e){}}
+ return path.join(ROOT,'data')}
+const DATA_DIR=pickDataDir();
 const DATA_FILE=path.join(DATA_DIR,'db.json');
+if(process.env.RENDER) console.log('[TWEEDLINE] data dir:',DATA_DIR);
 const ADMIN_EMAIL=process.env.ADMIN_EMAIL||'admin@tweedline.com';
 const ADMIN_PASSWORD=process.env.ADMIN_PASSWORD||'admin123';
 const SECRET=process.env.ADMIN_SECRET||crypto.randomBytes(32).toString('hex');
