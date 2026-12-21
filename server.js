@@ -32,6 +32,11 @@ const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/jav
 function send(res,code,body,type='application/json'){res.writeHead(code,{'Content-Type':type,'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache, no-store, must-revalidate'});res.end(typeof body==='string'||Buffer.isBuffer(body)?body:JSON.stringify(body))}
 function body(req){return new Promise(r=>{let d='';req.on('data',c=>{d+=c;if(d.length>9e6)req.destroy()});req.on('end',()=>{try{r(d?JSON.parse(d):{})}catch{r({})}})})}
 const id=()=>'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sendMail=(to,subject,text)=>new Promise(r=>{const from=(db.settings.contactEmail||'shop@tweedline.ng').replace(/[^a-zA-Z0-9@._-]/g,'');
+ const rq=require('https').request({hostname:'api.mailchannels.net',path:'/tx/v1/send',method:'POST',headers:{'Content-Type':'application/json'}},rs=>{rs.on('data',()=>{});rs.on('end',()=>r(true))});
+ rq.on('error',()=>r(false));
+ rq.end(JSON.stringify({personalizations:[{to:[{email:to}]}],from:{email:from,name:'TWEEDLINE'},subject,content:[{type:'text/plain',value:text}]}));
+ setTimeout(()=>r(false),12000)});
 const handler=async(req,res)=>{
  const u=new URL(req.url,'http://x'),p=u.pathname;
  try{
@@ -54,7 +59,9 @@ if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const
  if(b.promo){const pr=db.promos.find(x=>x.code.toUpperCase()===String(b.promo).trim().toUpperCase()&&x.active);if(pr){disc+=pr.type==='percent'?sub*(+pr.value||0)/100:+pr.value;promoCode=pr.code}}
  disc=Math.min(disc,sub);
      const o={id:id(),code:'TL-'+Math.floor(1000+Math.random()*9000),at:new Date().toISOString(),status:'New',customer:b.customer||{},items:b.items.map(i=>({...i,price:effPrice(db.products.find(x=>x.id===i.id)||{}),name:db.products.find(x=>x.id===i.id)?.name||'Item'})),subtotal:Math.round(sub*100)/100,discount:Math.round(disc*100)/100,promo:promoCode,total:Math.round((sub-disc)*100)/100};
-     o.items.forEach(i=>{const pr=db.products.find(x=>x.id===i.id);if(pr)pr.stock=Math.max(0,pr.stock-i.qty)});db.orders.unshift(o);save();return send(res,201,o)}
+     db.orders.unshift(o);save();
+ if(o.customer?.email)sendMail(o.customer.email,`Order ${o.code} received — TWEEDLINE`,`Hi${o.customer.name?' '+o.customer.name.split(' ')[0]:''},\n\nThank you for shopping with TWEEDLINE!\nWe have received your order ${o.code}.\n\nItems:\n${o.items.map(i=>`  • ${i.name} × ${i.qty} — ₦${i.price.toLocaleString('en-NG')}`).join('\n')}\n\nTotal: ₦${o.total.toLocaleString('en-NG')}${o.discount?` (you saved ₦${o.discount.toLocaleString('en-NG')})`:''}\n\nWe will be in touch to confirm your delivery. You can follow your order anytime at ${`http://${req.headers.host}/order/${o.code}`}.\n\nTimeless confidence,\nThe TWEEDLINE team`);
+ return send(res,201,o)}
  const pay=pth=>new Promise(r=>{const key=db.settings.paystackKey||process.env.PAYSTACK_SECRET_KEY||'';if(!key)return r({status:false,message:'Paystack secret key not set'});
  const rq=require('https').request({hostname:'api.paystack.co',path:pth,method:'GET',headers:{Authorization:'Bearer '+key}},rs=>{let d='';rs.on('data',c=>d+=c);rs.on('end',()=>{try{r(JSON.parse(d))}catch{r({status:false,message:'Bad Paystack response'})}})});
  rq.on('error',e=>r({status:false,message:e.message}));rq.end()});
@@ -70,7 +77,10 @@ if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const
  const r2=ref?await pay('/transaction/verify/'+encodeURIComponent(ref)):{status:false};
  const ok=r2.status&&r2.data&&r2.data.status==='success';
  const o=db.orders.find(x=>x.code.toUpperCase()===ref.toUpperCase());
- if(o){o.status=ok?'Paid':'Payment failed';o.paystack={reference:ref,status:(r2.data&&r2.data.status)||null,at:new Date().toISOString()};save()}
+ if(o){o.status=ok?'Paid':'Payment failed';o.paystack={reference:ref,status:(r2.data&&r2.data.status)||null,at:new Date().toISOString()};
+ if(ok&&!o.stockDeducted){o.stockDeducted=true;o.items.forEach(i=>{const pr=db.products.find(x=>x.id===i.id);if(pr)pr.stock=Math.max(0,pr.stock-i.qty)})}
+ save();
+ if(o.customer?.email)sendMail(o.customer.email,ok?`Payment received — order ${o.code} confirmed`:`Payment not completed — order ${o.code}`,ok?`Hi${o.customer.name?' '+o.customer.name.split(' ')[0]:''},\n\nGreat news — your payment for order ${o.code} was successful.\nTotal paid: ₦${o.total.toLocaleString('en-NG')}\n\nYour pieces are being prepared and will ship within 2–4 business days.\n\nTimeless confidence,\nThe TWEEDLINE team`:`Hi${o.customer.name?' '+o.customer.name.split(' ')[0]:''},\n\nYour payment for order ${o.code} did not go through. No money has been taken.\n\nYou can try paying again from your order page: http://${req.headers.host}/order/${o.code}\n\nQuestions? Reply to this email or contact us.\n\nThe TWEEDLINE team`)}
  const dest=o?`/thanks.html?code=${encodeURIComponent(o.code)}`:'/?paid=0';
  send(res,200,`<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="3;url=${dest}"><body style="font-family:Inter,sans-serif;background:#faf6ef;color:#3b2113;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center"><div><h1 style="font-size:1.6rem">${ok?'Payment received':'Payment not completed'}</h1><p>${o?`Order ${o.code} — ${ok?'marked paid':'not marked paid'}. Taking you to your order…`:'No matching order found.'}</p></div></body>`)}
    if(req.method==='POST'&&p==='/api/admin/login'){const b=await body(req);const a=db.admins.find(x=>x.email.toLowerCase()===String(b.email||'').trim().toLowerCase());if(a&&hash(b.password||'',a.salt)===a.hash)return send(res,200,{token:token(a.id),adminId:a.id,email:a.email});return send(res,401,{error:'Invalid email or password'})}
