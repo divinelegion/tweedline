@@ -77,7 +77,7 @@ if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const
  rq.on('error',e=>r({status:false,message:e.message}));rq.write(body);rq.end()});
  if(req.method==='POST'&&p==='/api/paystack/init'){const b=await body(req);const o=db.orders.find(x=>x.code===String(b.code||'').trim());
  if(!o)return send(res,404,{error:'Order not found'});if(!+o.total)return send(res,400,{error:'Nothing to pay'});
- const r2=await payPost({email:o.customer.email||'customer@example.com',amount:Math.round(o.total*100),reference:o.code,channels:['card','bank','bank_transfer','ussd','apple_pay','qr'],callback_url:`http://${req.headers.host}/pay/done`,metadata:{order:o.code}});
+ const r2=await payPost({email:o.customer.email||'customer@example.com',amount:Math.round(o.total*100),reference:o.code,channels:['card','bank','bank_transfer','ussd','apple_pay','qr'],callback_url:`${req.headers['x-forwarded-proto']||'http'}://${req.headers.host}/pay/done`,metadata:{order:o.code}});
  if(!r2.status)return send(res,400,{error:r2.message||'Paystack error'});
  return send(res,200,{authorization_url:r2.data.authorization_url,access_code:r2.data.access_code,reference:r2.data.reference})}
  if(p==='/pay/done'){const ref=String(u.searchParams.get('reference')||'').trim();
