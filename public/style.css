@@ -22,6 +22,7 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 .bil-tag{position:absolute;left:50%;top:100%;margin-top:1rem;padding-right:.55em;text-align:center;font:600 clamp(.7rem,1.6vw,1rem) var(--sans);letter-spacing:.55em;text-transform:uppercase;color:var(--gold);white-space:nowrap;opacity:0;transform:translateX(calc(-50% + 6vw));animation:bil-slide 1s cubic-bezier(.2,.7,.2,1) .9s forwards}
 @keyframes bil-in{from{opacity:0;transform:translateY(3rem)}to{opacity:1;transform:none}}
 @keyframes bil-slide{from{opacity:0;transform:translateX(calc(-50% + 6vw))}to{opacity:1;transform:translateX(-50%)}}
+@media (max-width:760px){.bil-tag{letter-spacing:.34em;padding-right:.34em;font-size:clamp(.62rem,2.6vw,.85rem)}}
 @media (prefers-reduced-motion:reduce){.brand-intro-loader{display:none}}
 
 /* Topbar */
