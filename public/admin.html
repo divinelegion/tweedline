@@ -106,8 +106,8 @@ function showLogin(){$('#loginBox').style.display='block';$('#dash').style.displ
 $('#loginForm').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#liEmail').value,password:$('#liPass').value})});const d=await r.json();if(!r.ok){$('#loginErr').textContent=d.error||'Login failed';return}localStorage.setItem('tl_token',d.token);localStorage.setItem('tl_admin',JSON.stringify({id:d.adminId,email:d.email}));me={id:d.adminId,email:d.email};boot()};
 $('#logout').onclick=()=>{localStorage.removeItem('tl_token');localStorage.removeItem('tl_admin');showLogin()};
 async function boot(){db=await api('/api/admin/data');$('#loginBox').style.display='none';$('#dash').style.display='block';$('#side').style.display='flex';render()}
-function render(){const rev=db.orders.reduce((s,o)=>s+(+o.total||0),0),low=db.products.filter(p=>p.stock<=5).length;
-$('#stats').innerHTML=[['Products',db.products.length],['Orders',db.orders.length],['Revenue',money(rev)],['Low stock',low]].map(([k,v])=>`<div class="stat"><div class="meta">${k}</div><b>${v}</b></div>`).join('');
+function render(){const paid=db.orders.filter(o=>o.status==='Paid'),rev=paid.reduce((s,o)=>s+(+o.total||0),0),pending=db.orders.filter(o=>o.status!=='Paid'),low=db.products.filter(p=>p.stock<=5).length;
+$('#stats').innerHTML=[['Products',db.products.length],['Paid orders',paid.length],['Pending',pending.length],['Revenue (paid only)',money(rev)],['Low stock',low]].map(([k,v])=>`<div class="stat"><div class="meta">${k}</div><b>${v}</b></div>`).join('');
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="navbtn ${tab===k?'on':''}" onclick="tab='${k}';render()">${ICON[k]||''}${l}</button>`).join('');
 ({products:viewProducts,orders:viewOrders,settings:viewSettings,promos:viewPromos,subscribers:viewSubs,admins:viewAdmins})[tab]();}
 function fields(p={}){return `<div class="f2"><div><label>Name</label><input name="name" required value="${esc(p.name||'')}"></div><div><label>Category</label><input name="category" value="${esc(p.category||'Jackets')}"></div></div>
