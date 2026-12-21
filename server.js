@@ -37,7 +37,7 @@ const tokens=new Map();
 function token(adminId){const t=crypto.randomBytes(24).toString('hex');tokens.set(t,{exp:Date.now()+8*3600e3,adminId});return t}
 const authed=req=>{const h=(req.headers.authorization||'').replace('Bearer ','');const v=tokens.get(h);return v&&v.exp>Date.now()?v.adminId:false};
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.json':'application/json'};
-function send(res,code,body,type='application/json'){res.writeHead(code,{'Content-Type':type,'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache, no-store, must-revalidate'});res.end(typeof body==='string'||Buffer.isBuffer(body)?body:JSON.stringify(body))}
+function send(res,code,body,type='application/json'){const ct=type.startsWith('text/html')&&typeof body==='string'?type.replace('text/html','text/html; charset=utf-8'):type;res.writeHead(code,{'Content-Type':ct,'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache, no-store, must-revalidate'});res.end(typeof body==='string'||Buffer.isBuffer(body)?body:JSON.stringify(body))}
 function body(req){return new Promise(r=>{let d='';req.on('data',c=>{d+=c;if(d.length>9e6)req.destroy()});req.on('end',()=>{try{r(d?JSON.parse(d):{})}catch{r({})}})})}
 const id=()=>'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const sendMail=(to,subject,text)=>new Promise(r=>{const from=(db.settings.contactEmail||'shop@tweedline.ng').replace(/[^a-zA-Z0-9@._-]/g,'');
