@@ -33,6 +33,7 @@ if(!db.promos)db.promos=[];
 const hash=(s,salt)=>crypto.createHash('sha256').update(salt+s).digest('hex');
 if(!db.admins||!db.admins.length){const salt=crypto.randomBytes(8).toString('hex');db.admins=[{id:'root',email:ADMIN_EMAIL,salt,hash:hash(ADMIN_PASSWORD,salt),createdAt:new Date().toISOString()}]}
 const save=()=>fs.writeFileSync(DATA_FILE,JSON.stringify(db,null,2));
+if(db.settings&&db.settings.heroTitle==='TWEEDLADY'){db.settings.heroTitle='TWEEDLINE';save();}
 const effPrice=p=>{let x=+p.price||0;if(db.settings.saleActive&&+db.settings.salePercent>0)x*=1-(+db.settings.salePercent)/100;return Math.round(x)};
 const tokens=new Map();
 function token(adminId){const t=crypto.randomBytes(24).toString('hex');tokens.set(t,{exp:Date.now()+8*3600e3,adminId});return t}
