@@ -174,7 +174,6 @@ $('#view').innerHTML=`
 <div class="card2"><h3>Store text</h3><form id="setForm">${F.map(([k,l])=>`<label>${l}</label><input name="${k}" value="${esc(s[k]||'')}">`).join('')}
 <label style="text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" name="saleActive" style="width:auto" ${s.saleActive?'checked':''}> Site-wide sale active (discounts every product on the storefront)</label>
 <div class="f2"><div><label>Sale % off</label><input name="salePercent" type="number" min="0" max="90" value="${s.salePercent||''}"></div></div>
-<label style="text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" name="payOnDelivery" style="width:auto" ${s.payOnDelivery?'checked':''}> Pay on delivery (phone + address required at checkout)</label>
 <button class="btn">Save settings</button></form></div>`;
 renderSocials();
 $('#addSocial').onclick=()=>{socialDraft.push({name:'',url:'',visible:true});renderSocials()};
@@ -183,7 +182,7 @@ window.upSocial=(i,k,v)=>{if(k==='visible')socialDraft[i].visible=v;else socialD
 $('#heroRemove').onclick=()=>{db.settings.heroImage='';$('#heroPrev').innerHTML='<span class="meta">No image</span>';$('#heroUrl').value='';saveSettings(true)};
 $('#heroFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=async()=>{const MAX=1400;let w=img.width,h=img.height;const sc=Math.min(1,MAX/Math.max(w,h));w=Math.round(w*sc);h=Math.round(h*sc);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const dataURL=c.toDataURL('image/jpeg',.85);const r=await api('/api/upload',{method:'POST',body:JSON.stringify({data:dataURL})});if(r.error)return alert(r.error);db.settings.heroImage=r.url;$('#heroUrl').value=r.url;$('#heroPrev').innerHTML=`<img src="${r.url}" style="width:100%;height:100%;object-fit:cover">`;saveSettings(true)};img.src=rd.result};rd.readAsDataURL(f)};
 $('#setForm').onsubmit=e=>{e.preventDefault();saveSettings()};
-async function saveSettings(quiet){const d=Object.fromEntries(new FormData($('#setForm')));d.saleActive=$('#setForm').saleActive.checked;d.salePercent=+d.salePercent||0;d.payOnDelivery=$('#setForm').payOnDelivery.checked;
+async function saveSettings(quiet){const d=Object.fromEntries(new FormData($('#setForm')));d.saleActive=$('#setForm').saleActive.checked;d.salePercent=+d.salePercent||0;
 d.heroImage=$('#heroUrl').value.trim();d.heroFont=$('#heroFont').value;d.introTag=$('#introTag').value.trim();
 d.socials=socialDraft.map(x=>({name:x.name.trim(),url:x.url.trim(),visible:x.visible!==false})).filter(x=>x.name||x.url);
 const r=await api('/api/settings',{method:'PUT',body:JSON.stringify(d)});if(r.error)return alert(r.error);db.settings=r;if(!quiet)alert('Settings saved — refresh the storefront to see changes.')}}

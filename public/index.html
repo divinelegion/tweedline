@@ -48,7 +48,8 @@
 
 <div class="drawer" id="drawer"><div class="panel"><button class="btn btn--ghost" id="closeCart">← Continue shopping</button>
 <h3>Your Bag</h3><div id="cartLines"></div><div class="msg" id="orderMsg"></div>
-<form id="checkout"><input required id="coName" placeholder="Full name" aria-label="Full name"><input required id="coEmail" type="email" placeholder="Email" aria-label="Email"><input id="coPhone" placeholder="Phone (required for delivery)" aria-label="Phone"><textarea id="coAddr" rows="3" placeholder="Delivery address (required for delivery)" aria-label="Delivery address"></textarea>
+<form id="checkout"><input required id="coName" placeholder="Full name" aria-label="Full name"><input required id="coEmail" type="email" placeholder="Email" aria-label="Email"><input id="coPhone" placeholder="Phone (optional)" aria-label="Phone"><textarea id="coAddr" rows="3" placeholder="Delivery address" aria-label="Delivery address"></textarea>
+<label style="cursor:pointer"><input type="checkbox" id="coPayDelivery"> Pay on delivery (Lagos only)</label>
 <input id="coPromo" placeholder="Promo code (optional)" aria-label="Promo code"><p class="meta" id="promoMsg"></p>
 <p class="meta" id="shipNote2"></p><button class="btn btn--primary btn--block" id="placeBtn">Place order</button></form></div></div>
 <button class="fab" id="fab" aria-label="Open bag">🛍<span class="fab-count" id="fabCount">0</span></button>
