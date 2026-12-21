@@ -2,7 +2,7 @@ let products=[],settings={},cat='All',cart=JSON.parse(localStorage.getItem('tl_c
 const $=s=>document.querySelector(s),money=n=>'₦'+Number(n).toLocaleString('en-NG');
 const saveCart=()=>localStorage.setItem('tl_cart',JSON.stringify(cart));
 const eff=p=>{let x=+p.price||0;if(settings.saleActive&&+settings.salePercent>0)x*=1-(+settings.salePercent)/100;return Math.round(x)};
-async function load(){const opt={cache:'no-store'};const [p,s]=await Promise.all([fetch('/api/products',{...opt}).then(r=>r.json()),fetch('/api/settings',{...opt}).then(r=>r.json())]);products=p;settings=s;apply();renderCats();render();}
+async function load(){const opt={cache:'no-store'};const [p,s]=await Promise.all([fetch('/api/products',{...opt}).then(r=>r.json()),fetch('/api/settings',{...opt}).then(r=>r.json())]);products=p;settings=s;apply();renderCats();render();if(settings.payOnDelivery){const ph=document.querySelector('#coPhone');if(ph)ph.required=true;const ta=document.querySelector('#coAddr');if(ta)ta.required=true;}}
 const HERO_FONTS={'Inter Bold':{f:"'Inter',sans-serif",w:800},'Space Grotesk':{f:"'Space Grotesk',sans-serif",w:600},Inter:{f:"'Inter',sans-serif",w:400},'Bebas Neue':{f:"'Bebas Neue',sans-serif",w:400},'Playfair Display':{f:"'Playfair Display',serif",w:700}};
 function apply(){$('#announce').textContent=settings.announcement;{const t=(settings.heroTitle||'TWEEDLINE');const w=t.replace(/ /g,'');let a,b;if(t.includes(' ')){const i=t.indexOf(' ');a=t.slice(0,i);b=t.slice(i+1).replace(/ /g,'<br>');}else{const h=Math.ceil(w.length/2);a=w.slice(0,h);b=w.slice(h);}$('#heroTitle').innerHTML=settings.heroFont==='Inter Bold'?a+'<br><span class="hl">'+b+'</span>':a+'<br>'+b;}$('#heroSub').textContent=settings.heroSub;
 const hv=document.querySelector('.hero-visual');
@@ -37,7 +37,7 @@ $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')$('#drawer')
 $('#checkout').onsubmit=async e=>{e.preventDefault();if(!cart.length)return;
  const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart,promo:$('#coPromo').value.trim()||undefined,customer:{name:$('#coName').value,email:$('#coEmail').value,phone:$('#coPhone').value,address:$('#coAddr').value}})});
  if(!r.ok)return;const o=await r.json();cart=[];saveCart();renderCart();sessionStorage.removeItem('tl_bagOpened');
- if(settings.hasPaystack){const m=$('#orderMsg');m.style.display='block';m.textContent='Redirecting to Paystack to pay '+money(o.total)+'…';
+ if(settings.hasPaystack&&!settings.payOnDelivery){const m=$('#orderMsg');m.style.display='block';m.textContent='Redirecting to Paystack to pay '+money(o.total)+'…';
  const pr=await fetch('/api/paystack/init',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:o.code})});
  const pj=await pr.json();if(pj.authorization_url){e.target.reset();$('#promoMsg').textContent='';sessionStorage.setItem('tl_last_order',o.code);location.href=pj.authorization_url;return}
  m.innerHTML=m.textContent+` Could not start payment: ${pj.error||'unknown error'}. Order <a href="/order/${o.code}">${o.code}</a> was saved — you can pay from the order page later.`;load();return}

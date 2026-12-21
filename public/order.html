@@ -29,7 +29,7 @@ fetch('/api/order/'+encodeURIComponent(code)).then(r=>r.json()).then(o=>{
  ${o.items.map(i=>`<div class="oRow"><span>${esc(i.name)} · ${esc(i.size||'One Size')} × ${i.qty}</span><b>${money((i.price??0)*i.qty)}</b></div>`).join('')}
  ${o.discount?`<div class="oRow"><span>Discount${o.promo?' · '+esc(o.promo):''}</span><b>−${money(o.discount)}</b></div>`:''}
  <div class="oTotal"><span>Total</span><span>${money(o.total)}</span></div>
- <p class="oMeta">Placed ${new Date(o.at).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'})} · Delivery to ${esc(o.customer.email||'your email')} within 2–4 business days.<br>We'll contact you to confirm payment and delivery.</p>
+ <p class="oMeta">Placed ${new Date(o.at).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'})} · Delivery to ${esc(o.customer.email||'your email')}${o.customer.phone?' · Phone: '+esc(o.customer.phone):''}${o.customer.address?' · Address: '+esc(o.customer.address):''} within 2–4 business days.<br>We'll contact you to confirm payment and delivery.</p>
  <a class="oBack" href="/">← Continue shopping</a>`;
 }).catch(()=>{$('#oCard').innerHTML='<h1>Something went wrong</h1><a class="oBack" href="/">← Back to store</a>'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

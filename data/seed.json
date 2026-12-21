@@ -43,7 +43,8 @@
         "img": "/img/cell-24.jpg",
         "label": "The Lady — Her"
       }
-    ]
+    ],
+    "payOnDelivery": false
   },
   "products": [
     {
