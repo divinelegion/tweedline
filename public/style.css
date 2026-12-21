@@ -19,9 +19,9 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 .brand-intro-loader--complete{visibility:hidden;opacity:0;pointer-events:none}
 .bil-stack{position:relative;display:inline-block;text-align:center}
 .bil-word{font-family:var(--display);font-size:clamp(3.25rem,16vw,15rem);font-weight:700;letter-spacing:-.075em;line-height:.82;white-space:nowrap;animation:bil-in 1.4s cubic-bezier(.2,.7,.2,1) both}
-.bil-tag{position:absolute;right:0;top:100%;margin-top:1rem;font:600 clamp(.7rem,1.6vw,1rem) var(--sans);letter-spacing:.55em;text-transform:uppercase;color:var(--gold);white-space:nowrap;opacity:0;transform:translateX(6vw);animation:bil-slide 1s cubic-bezier(.2,.7,.2,1) .9s forwards}
+.bil-tag{position:absolute;left:50%;top:100%;margin-top:1rem;padding-right:.55em;text-align:center;font:600 clamp(.7rem,1.6vw,1rem) var(--sans);letter-spacing:.55em;text-transform:uppercase;color:var(--gold);white-space:nowrap;opacity:0;transform:translateX(calc(-50% + 6vw));animation:bil-slide 1s cubic-bezier(.2,.7,.2,1) .9s forwards}
 @keyframes bil-in{from{opacity:0;transform:translateY(3rem)}to{opacity:1;transform:none}}
-@keyframes bil-slide{from{opacity:0;transform:translateX(6vw)}to{opacity:1;transform:none}}
+@keyframes bil-slide{from{opacity:0;transform:translateX(calc(-50% + 6vw))}to{opacity:1;transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.brand-intro-loader{display:none}}
 
 /* Topbar */
