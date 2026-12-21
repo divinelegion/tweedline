@@ -50,7 +50,7 @@
     {
       "id": "m9",
       "name": "Long-Sleeve Tweed Shirt — Espresso Speckle",
-      "category": "Men's Shirts",
+      "category": "Shirts",
       "price": 45000,
       "stock": 14,
       "badge": "",
@@ -65,7 +65,7 @@
     {
       "id": "m10",
       "name": "Short-Sleeve Tweed Shirt — Black Grid",
-      "category": "Men's Shirts",
+      "category": "Shirts",
       "price": 37000,
       "stock": 14,
       "badge": "",
@@ -80,7 +80,7 @@
     {
       "id": "m11",
       "name": "Short-Sleeve Tweed Shirt — Navy Cream Check",
-      "category": "Men's Shirts",
+      "category": "Shirts",
       "price": 37000,
       "stock": 15,
       "badge": "",
@@ -95,7 +95,7 @@
     {
       "id": "w5",
       "name": "Tweed Jacket — Ivory Noir",
-      "category": "Women's Jackets",
+      "category": "Ladies",
       "price": 37000,
       "stock": 15,
       "badge": "",
@@ -110,7 +110,7 @@
     {
       "id": "w6",
       "name": "Tweed Jacket — Blue Geometry",
-      "category": "Women's Jackets",
+      "category": "Ladies",
       "price": 37000,
       "stock": 15,
       "badge": "",
@@ -125,7 +125,7 @@
     {
       "id": "w7",
       "name": "Tweed Jacket — Rose",
-      "category": "Women's Jackets",
+      "category": "Ladies",
       "price": 37000,
       "stock": 15,
       "badge": "",
@@ -140,7 +140,7 @@
     {
       "id": "n1",
       "name": "Short-Sleeve Tweed Shirt — Onyx Grid",
-      "category": "Men's Shirts",
+      "category": "Shirts",
       "price": 37000,
       "stock": 20,
       "badge": "",
@@ -155,7 +155,7 @@
     {
       "id": "n2",
       "name": "Short-Sleeve Tweed Shirt — Slate Check",
-      "category": "Men's Shirts",
+      "category": "Shirts",
       "price": 37000,
       "stock": 19,
       "badge": "",
@@ -170,7 +170,7 @@
     {
       "id": "n3",
       "name": "Tweed Jacket — Vanilla Speckle",
-      "category": "Women's Jackets",
+      "category": "Ladies",
       "price": 37000,
       "stock": 19,
       "badge": "",
@@ -185,7 +185,7 @@
     {
       "id": "n4",
       "name": "Tweed Jacket — Fuchsia",
-      "category": "Women's Jackets",
+      "category": "Ladies",
       "price": 37000,
       "stock": 19,
       "badge": "",
@@ -200,7 +200,7 @@
     {
       "id": "n7",
       "name": "Tweed Jacket — Amber",
-      "category": "Women's Jackets",
+      "category": "Ladies",
       "price": 45000,
       "stock": 20,
       "badge": "",
@@ -216,7 +216,7 @@
     {
       "id": "n8",
       "name": "Short-Sleeve Tweed Shirt — Copper Speckle",
-      "category": "Men's Shirts",
+      "category": "Shirts",
       "price": 37000,
       "stock": 20,
       "badge": "",
