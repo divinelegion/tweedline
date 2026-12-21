@@ -48,7 +48,7 @@ const sendMail=(to,subject,text)=>new Promise(r=>{const from=(db.settings.contac
 const handler=async(req,res)=>{
  const u=new URL(req.url,'http://x'),p=u.pathname;
  try{
-  if(p.startsWith('/api/')){
+  if(p.startsWith('/api/')||p==='/pay/done'){
    if(req.method==='GET'&&p==='/api/products')return send(res,200,db.products);
    if(req.method==='GET'&&p==='/api/settings'){const {paystackKey,...pub}=db.settings;return send(res,200,{...pub,hasPaystack:!!(paystackKey||process.env.PAYSTACK_SECRET_KEY)})}
    if(req.method==='POST'&&p==='/api/newsletter'){const b=await body(req);if(b.email&&!db.subscribers.find(s=>s.email===b.email)){db.subscribers.push({id:id(),email:b.email,at:new Date().toISOString()});save()}return send(res,200,{ok:true})}
@@ -92,7 +92,7 @@ if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const
  save();
  if(o.customer?.email)sendMail(o.customer.email,ok?`Payment received — order ${o.code} confirmed`:`Payment not completed — order ${o.code}`,ok?`Hi${o.customer.name?' '+o.customer.name.split(' ')[0]:''},\n\nGreat news — your payment for order ${o.code} was successful.\nTotal paid: ₦${o.total.toLocaleString('en-NG')}\n\nYour pieces are being prepared and will ship within 2–4 business days.\n\nTimeless confidence,\nThe TWEEDLINE team`:`Hi${o.customer.name?' '+o.customer.name.split(' ')[0]:''},\n\nYour payment for order ${o.code} did not go through. No money has been taken.\n\nYou can try paying again from your order page: http://${req.headers.host}/order/${o.code}\n\nQuestions? Reply to this email or contact us.\n\nThe TWEEDLINE team`)}
  const dest=o?`/thanks.html?code=${encodeURIComponent(o.code)}`:'/?paid=0';
- send(res,200,`<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="3;url=${dest}"><body style="font-family:Inter,sans-serif;background:#faf6ef;color:#3b2113;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center"><div><h1 style="font-size:1.6rem">${ok?'Payment received':'Payment not completed'}</h1><p>${o?`Order ${o.code} — ${ok?'marked paid':'not marked paid'}. Taking you to your order…`:'No matching order found.'}</p></div></body>`)}
+ return send(res,200,`<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="3;url=${dest}"><body style="font-family:Inter,sans-serif;background:#faf6ef;color:#3b2113;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center"><div><h1 style="font-size:1.6rem">${ok?'Payment received':'Payment not completed'}</h1><p>${o?`Order ${o.code} — ${ok?'marked paid':'not marked paid'}. Taking you to your order…`:'No matching order found.'}</p></div></body>`)}
    if(req.method==='POST'&&p==='/api/admin/login'){const b=await body(req);const a=db.admins.find(x=>x.email.toLowerCase()===String(b.email||'').trim().toLowerCase());if(a&&hash(b.password||'',a.salt)===a.hash)return send(res,200,{token:token(a.id),adminId:a.id,email:a.email});return send(res,401,{error:'Invalid email or password'})}
    const myId=authed(req);
 if(!myId)return send(res,401,{error:'Admin login required'});
