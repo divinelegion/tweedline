@@ -49,7 +49,7 @@ const handler=async(req,res)=>{
  try{
   if(p.startsWith('/api/')){
    if(req.method==='GET'&&p==='/api/products')return send(res,200,db.products);
-   if(req.method==='GET'&&p==='/api/settings'){const {paystackKey,...pub}=db.settings;return send(res,200,{...pub,hasPaystack:!!paystackKey})}
+   if(req.method==='GET'&&p==='/api/settings'){const {paystackKey,...pub}=db.settings;return send(res,200,{...pub,hasPaystack:!!(paystackKey||process.env.PAYSTACK_SECRET_KEY)})}
    if(req.method==='POST'&&p==='/api/newsletter'){const b=await body(req);if(b.email&&!db.subscribers.find(s=>s.email===b.email)){db.subscribers.push({id:id(),email:b.email,at:new Date().toISOString()});save()}return send(res,200,{ok:true})}
    if(req.method==='GET'&&p==='/api/promos/active')return send(res,200,db.promos.filter(x=>x.active).map(x=>({code:x.code,type:x.type,value:x.value})));
 if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const pr=db.promos.find(x=>x.code.toUpperCase()===String(b.code||'').trim().toUpperCase()&&x.active);
