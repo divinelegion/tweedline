@@ -151,6 +151,8 @@ footer{border-top:1px solid var(--line);padding:3rem var(--gutter) 2rem}
 .drawer.open .panel{transform:none}
 .panel h3{font-size:1.5rem;font-weight:600}
 .panel input,.panel textarea{width:100%;padding:.8rem .9rem;margin:.25rem 0;border:1px solid var(--charcoal);border-radius:0;background:transparent;font:.9rem var(--sans)}
+.payDelivery{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--obsidian);cursor:pointer}
+.payDelivery input[type=checkbox]{width:1em;height:1em;accent-color:var(--obsidian);cursor:pointer;margin:0}
 #coPromo{text-transform:uppercase;letter-spacing:.1em}
 .line{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .line b{font-weight:600}
