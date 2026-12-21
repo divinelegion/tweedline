@@ -1,11 +1,14 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const PORT=process.env.PORT||3000, ROOT=__dirname, PUB=path.join(ROOT,'public'), DATA=path.join(ROOT,'data','db.json');
+const DATA_DIR=process.env.DATA_DIR||(process.env.RENDER?'/data':path.join(ROOT,'data'));
+const DATA_FILE=path.join(DATA_DIR,'db.json');
 const ADMIN_EMAIL=process.env.ADMIN_EMAIL||'admin@tweedline.com';
 const ADMIN_PASSWORD=process.env.ADMIN_PASSWORD||'admin123';
 const SECRET=process.env.ADMIN_SECRET||crypto.randomBytes(32).toString('hex');
 if(!process.env.ADMIN_PASSWORD) console.warn('[TWEEDLINE] WARNING: set ADMIN_PASSWORD env before going live (default admin123)');
-fs.mkdirSync(path.dirname(DATA),{recursive:true});
-function seed(){ if(fs.existsSync(DATA)) return JSON.parse(fs.readFileSync(DATA,'utf8'));
+fs.mkdirSync(DATA_DIR,{recursive:true});
+function seed(){ if(fs.existsSync(DATA_FILE)) return JSON.parse(fs.readFileSync(DATA_FILE,'utf8')); if(fs.existsSync(DATA)) return JSON.parse(fs.readFileSync(DATA,'utf8'));
+ const SEED=path.join(ROOT,'data','seed.json'); if(fs.existsSync(SEED)){const d=JSON.parse(fs.readFileSync(SEED,'utf8'));d.orders=[];fs.writeFileSync(DATA_FILE,JSON.stringify(d,null,2));return d;}
  const img=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1100&q=80`;
  const db={settings:{storeName:'TWEEDLINE',tagline:'Timeless Confidence',announcement:'Introducing “The Tweed Femme” — now live. Complimentary shipping on orders over $150.',heroTitle:'TWEED FEMME',heroSub:'Designed for the woman who embraces timeless confidence.',heroImage:img('photo-1490481651871-ab68de25d43d'),about:'TWEEDLINE creates considered tailoring in rich tweeds and timeless silhouettes — made to be worn, loved and lived in, season after season.',currency:'$',contactEmail:'hello@tweedline.com',phone:'',instagram:'https://instagram.com/',tiktok:'https://tiktok.com/',paymentNote:'Cards accepted at checkout (connect Stripe/PayPal in your host dashboard), or pay on delivery where available.',shippingNote:'Dispatched in 2–4 business days. Free shipping over $150.'},
  products:[
@@ -18,12 +21,12 @@ function seed(){ if(fs.existsSync(DATA)) return JSON.parse(fs.readFileSync(DATA,
   {id:'p7',name:'Atelier Silk Blouse',category:'Tops',price:88,compareAt:110,stock:40,badge:'',color:'Champagne',sizes:['XS','S','M','L','XL'],description:'Fluid champagne silk blouse, tailored at the cuff.',image:img('photo-1594633312681-425c7b97ccd1'),featured:false},
   {id:'p8',name:'Signature Tweed Trouser',category:'Trousers',price:135,compareAt:170,stock:19,badge:'Low stock',color:'Espresso',sizes:['S','M','L','XL'],description:'Espresso tweed trouser with a tapered, polished leg.',image:img('photo-1509631179647-0177331693ae'),featured:false}],
  orders:[],subscribers:[]};
- fs.writeFileSync(DATA,JSON.stringify(db,null,2)); return db;}
+ fs.writeFileSync(DATA_FILE,JSON.stringify(db,null,2)); return db;}
 let db=seed();
 if(!db.promos)db.promos=[];
 const hash=(s,salt)=>crypto.createHash('sha256').update(salt+s).digest('hex');
 if(!db.admins||!db.admins.length){const salt=crypto.randomBytes(8).toString('hex');db.admins=[{id:'root',email:ADMIN_EMAIL,salt,hash:hash(ADMIN_PASSWORD,salt),createdAt:new Date().toISOString()}]}
-const save=()=>fs.writeFileSync(DATA,JSON.stringify(db,null,2));
+const save=()=>fs.writeFileSync(DATA_FILE,JSON.stringify(db,null,2));
 const effPrice=p=>{let x=+p.price||0;if(db.settings.saleActive&&+db.settings.salePercent>0)x*=1-(+db.settings.salePercent)/100;return Math.round(x)};
 const tokens=new Map();
 function token(adminId){const t=crypto.randomBytes(24).toString('hex');tokens.set(t,{exp:Date.now()+8*3600e3,adminId});return t}
@@ -70,7 +73,7 @@ if(req.method==='POST'&&p==='/api/promo/validate'){const b=await body(req);const
  rq.on('error',e=>r({status:false,message:e.message}));rq.write(body);rq.end()});
  if(req.method==='POST'&&p==='/api/paystack/init'){const b=await body(req);const o=db.orders.find(x=>x.code===String(b.code||'').trim());
  if(!o)return send(res,404,{error:'Order not found'});if(!+o.total)return send(res,400,{error:'Nothing to pay'});
- const r2=await payPost({email:o.customer.email||'customer@example.com',amount:Math.round(o.total*100),reference:o.code,callback_url:`http://${req.headers.host}/pay/done`,metadata:{order:o.code}});
+ const r2=await payPost({email:o.customer.email||'customer@example.com',amount:Math.round(o.total*100),reference:o.code,channels:['card','bank','bank_transfer','ussd','apple_pay','qr'],callback_url:`http://${req.headers.host}/pay/done`,metadata:{order:o.code}});
  if(!r2.status)return send(res,400,{error:r2.message||'Paystack error'});
  return send(res,200,{authorization_url:r2.data.authorization_url,access_code:r2.data.access_code,reference:r2.data.reference})}
  if(p==='/pay/done'){const ref=String(u.searchParams.get('reference')||'').trim();

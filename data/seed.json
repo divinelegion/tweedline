@@ -1,0 +1,303 @@
+{
+  "settings": {
+    "storeName": "TWEEDLINE",
+    "tagline": "Timeless Confidence",
+    "announcement": "Now live: the Long-Sleeve, Short-Sleeve and Lady tweed collections. Nationwide delivery across Nigeria.",
+    "heroTitle": "TWEEDLADY",
+    "heroSub": "Tweed tailoring for her and him — designed for timeless confidence.",
+    "heroImage": "/img/cell-24.jpg",
+    "about": "TWEEDLINE's goal: timeless confidence, tailored for every body. Considered tweeds for him and her — Pieces cut and finished to be worn, loved and lived in, season after season.",
+    "currency": "₦",
+    "contactEmail": "hello@tweedline.ng",
+    "phone": "",
+    "instagram": "",
+    "tiktok": "https://tiktok.com/",
+    "paymentNote": "Bank transfer / card on checkout, or pay on delivery where available.",
+    "shippingNote": "Dispatched in 1–5 business days. Nationwide delivery across Nigeria.",
+    "saleActive": false,
+    "salePercent": 0,
+    "introTag": "Timeless Confidence",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": "https://instagram.com/",
+        "visible": false
+      },
+      {
+        "name": "TikTok",
+        "url": "https://tiktok.com/",
+        "visible": true
+      }
+    ],
+    "heroFont": "Inter Bold",
+    "heroPan": [
+      {
+        "img": "/img/cell-04.jpg",
+        "label": "The Long-Sleeve — Him"
+      },
+      {
+        "img": "/img/cell-13.jpg",
+        "label": "The Short-Sleeve — Him"
+      },
+      {
+        "img": "/img/cell-24.jpg",
+        "label": "The Lady — Her"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "m9",
+      "name": "Long-Sleeve Tweed Shirt — Espresso Speckle",
+      "category": "Men's Shirts",
+      "price": 45000,
+      "stock": 14,
+      "badge": "",
+      "color": "Espresso",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Long-sleeve tweed shirt in speckled espresso brown with chest pocket and camp collar — made for layering season after season.",
+      "image": "/img/cell-04.jpg",
+      "featured": true
+    },
+    {
+      "id": "m10",
+      "name": "Short-Sleeve Tweed Shirt — Black Grid",
+      "category": "Men's Shirts",
+      "price": 37000,
+      "stock": 14,
+      "badge": "",
+      "color": "Black Grid",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve tweed shirt in black windowpane check with camp collar and chest pocket — cool, sharp, easy.",
+      "image": "/img/cell-13.jpg",
+      "featured": false
+    },
+    {
+      "id": "m11",
+      "name": "Short-Sleeve Tweed Shirt — Navy Cream Check",
+      "category": "Men's Shirts",
+      "price": 37000,
+      "stock": 15,
+      "badge": "",
+      "color": "Navy Cream",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve tweed shirt in navy-and-cream check with relaxed camp collar — a warm-weather tweed.",
+      "image": "/img/cell-14.jpg",
+      "featured": false
+    },
+    {
+      "id": "w5",
+      "name": "Tweed Jacket — Ivory Noir",
+      "category": "Women's Jackets",
+      "price": 37000,
+      "stock": 15,
+      "badge": "",
+      "color": "Ivory Noir",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Ivory speckled tweed jacket with black noir threading — collarless cut, flap pockets, sculpted fit.",
+      "image": "/img/cell-24.jpg",
+      "featured": true
+    },
+    {
+      "id": "w6",
+      "name": "Tweed Jacket — Blue Geometry",
+      "category": "Women's Jackets",
+      "price": 37000,
+      "stock": 15,
+      "badge": "",
+      "color": "Blue Geometry",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Blue-and-white geometric tweed jacket — bold pattern, clean lines, timeless silhouette.",
+      "image": "/img/cell-03.jpg",
+      "featured": false
+    },
+    {
+      "id": "w7",
+      "name": "Tweed Jacket — Rose",
+      "category": "Women's Jackets",
+      "price": 37000,
+      "stock": 15,
+      "badge": "",
+      "color": "Rose",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Soft rose tweed jacket with puffed shoulders, button front and flap pockets — front and back views shown.",
+      "image": "/img/cell-23.jpg",
+      "featured": false
+    },
+    {
+      "id": "n1",
+      "name": "Short-Sleeve Tweed Shirt — Onyx Grid",
+      "category": "Men's Shirts",
+      "price": 37000,
+      "stock": 20,
+      "badge": "",
+      "color": "Onyx Grid",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve camp-collar tweed shirt in onyx black grid with chest pocket — sharp, cool, easy.",
+      "image": "/img/cell-27.jpg",
+      "featured": false
+    },
+    {
+      "id": "n2",
+      "name": "Short-Sleeve Tweed Shirt — Slate Check",
+      "category": "Men's Shirts",
+      "price": 37000,
+      "stock": 19,
+      "badge": "",
+      "color": "Slate Cream",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve tweed shirt in slate-and-cream check with relaxed camp collar — a warm-weather tweed.",
+      "image": "/img/cell-28.jpg",
+      "featured": false
+    },
+    {
+      "id": "n3",
+      "name": "Tweed Jacket — Vanilla Speckle",
+      "category": "Women's Jackets",
+      "price": 37000,
+      "stock": 19,
+      "badge": "",
+      "color": "Vanilla Speckle",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Cream speckled tweed jacket with black threading — collarless cut, covered buttons, sculpted fit.",
+      "image": "/img/cell-29.jpg",
+      "featured": false
+    },
+    {
+      "id": "n4",
+      "name": "Tweed Jacket — Fuchsia",
+      "category": "Women's Jackets",
+      "price": 37000,
+      "stock": 19,
+      "badge": "",
+      "color": "Fuchsia",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Bold fuchsia tweed jacket — collarless cut with patch pockets and a clean button front.",
+      "image": "/img/cell-30.jpg",
+      "featured": false
+    },
+    {
+      "id": "n7",
+      "name": "Tweed Jacket — Amber",
+      "category": "Women's Jackets",
+      "price": 45000,
+      "stock": 20,
+      "badge": "",
+      "color": "Amber",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Warm amber tweed jacket with collar, flap chest pocket and button front — a statement piece.",
+      "image": "/img/cell-33.jpg",
+      "featured": false,
+      "compareAt": 0
+    },
+    {
+      "id": "n8",
+      "name": "Short-Sleeve Tweed Shirt — Copper Speckle",
+      "category": "Men's Shirts",
+      "price": 37000,
+      "stock": 20,
+      "badge": "",
+      "color": "Copper Speckle",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve camp-collar tweed shirt in copper speckle — heritage texture, modern cut.",
+      "image": "/img/cell-34.jpg",
+      "featured": false
+    },
+    {
+      "id": "n5",
+      "name": "Tweed Jacket — Azure Geometry",
+      "category": "Jackets",
+      "price": 37000,
+      "stock": 20,
+      "badge": "",
+      "color": "Azure Geometry",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "A modern tweed jacket in azure geometric weave — sculpted tailoring made to be lived in.",
+      "image": "/img/cell-31.jpg",
+      "featured": false
+    },
+    {
+      "id": "n6",
+      "name": "Long-Sleeve Tweed Jacket — Rust Speckle",
+      "category": "Jackets",
+      "price": 45000,
+      "stock": 20,
+      "badge": "",
+      "color": "Rust Speckle",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Long-sleeve tweed jacket in warm rust speckle — structured shoulders and covered buttons.",
+      "image": "/img/cell-32.jpg",
+      "featured": false
+    },
+    {
+      "id": "n9",
+      "name": "Short-Sleeve Tweed Shirt — Midnight Grid",
+      "category": "Shirts",
+      "price": 37000,
+      "stock": 20,
+      "badge": "",
+      "color": "Midnight Grid",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve camp-collar shirt in midnight windowpane grid tweed.",
+      "image": "/img/cell-35.jpg",
+      "featured": false
+    },
+    {
+      "id": "n10",
+      "name": "Short-Sleeve Tweed Shirt — Indigo Check",
+      "category": "Shirts",
+      "price": 37000,
+      "stock": 20,
+      "badge": "",
+      "color": "Indigo Check",
+      "sizes": [
+        "One Size"
+      ],
+      "description": "Short-sleeve tweed shirt in deep indigo check — effortless layering piece.",
+      "image": "/img/cell-36.jpg",
+      "featured": false
+    }
+  ],
+  "orders": [],
+  "subscribers": [],
+  "promos": [],
+  "admins": [
+    {
+      "id": "root",
+      "email": "admin@tweedline.com",
+      "salt": "a01d65a591822539",
+      "hash": "f85dab5ada44ae196de976e095f874261d23d244aec7677b8aaad4f01ba05bc8",
+      "createdAt": "2026-12-17T20:23:32.539Z"
+    }
+  ]
+}

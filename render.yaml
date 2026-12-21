@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tweedline
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+    disk:
+      name: tweedline-data
+      mountPath: /data
+      sizeGB: 1
