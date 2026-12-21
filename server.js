@@ -14,7 +14,7 @@ fs.mkdirSync(DATA_DIR,{recursive:true});
 function seed(){ if(fs.existsSync(DATA_FILE)) return JSON.parse(fs.readFileSync(DATA_FILE,'utf8')); if(fs.existsSync(DATA)) return JSON.parse(fs.readFileSync(DATA,'utf8'));
  const SEED=path.join(ROOT,'data','seed.json'); if(fs.existsSync(SEED)){const d=JSON.parse(fs.readFileSync(SEED,'utf8'));d.orders=[];fs.writeFileSync(DATA_FILE,JSON.stringify(d,null,2));return d;}
  const img=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1100&q=80`;
- const db={settings:{storeName:'TWEEDLINE',tagline:'Timeless Confidence',announcement:'Introducing “The Tweed Femme” — now live. Complimentary shipping on orders over $150.',heroTitle:'TWEED FEMME',heroSub:'Designed for the woman who embraces timeless confidence.',heroImage:img('photo-1490481651871-ab68de25d43d'),about:'TWEEDLINE creates considered tailoring in rich tweeds and timeless silhouettes — made to be worn, loved and lived in, season after season.',currency:'$',contactEmail:'hello@tweedline.com',phone:'',instagram:'https://instagram.com/',tiktok:'https://tiktok.com/',paymentNote:'Cards accepted at checkout (connect Stripe/PayPal in your host dashboard), or pay on delivery where available.',shippingNote:'Dispatched in 2–4 business days. Free shipping over $150.'},
+ const db={settings:{storeName:'TWEEDLINE',tagline:'Timeless Confidence',announcement:'Introducing “The Tweed Femme” — now live. Complimentary shipping on orders over $150.',heroTitle:'TWEED FEMME',heroSub:'Designed for the woman who embraces timeless confidence.',heroImage:img('photo-1490481651871-ab68de25d43d'),about:'TWEEDLINE creates considered tailoring in rich tweeds and timeless silhouettes — made to be worn, loved and lived in, season after season.',currency:'$',contactEmail:'hello@tweedline.com',phone:'',instagram:'https://instagram.com/',tiktok:'https://tiktok.com/',paymentNote:'Cards accepted at checkout (connect Stripe/PayPal in your host dashboard), or pay on delivery where available.',shippingNote:'Dispatched in 2–4 business days. Free shipping over $150.',payOnDelivery:true},
  products:[
   {id:'p1',name:'The Tweed Femme Jacket',category:'Jackets',price:189,compareAt:240,stock:24,badge:'Bestseller',color:'Sunshine Yellow',sizes:['XS','S','M','L','XL'],description:'Our signature fitted tweed jacket — covered buttons, flap pockets and a sculpted peplum waist. Timeless confidence, in sunshine yellow.',image:img('photo-1490481651871-ab68de25d43d'),featured:true},
   {id:'p2',name:'Ivory Bouclé Blazer',category:'Jackets',price:210,compareAt:260,stock:18,badge:'New',color:'Ivory',sizes:['XS','S','M','L'],description:'Soft bouclé blazer with gold-tone detailing. Layer it over everything.',image:img('photo-1539533018447-63fcce2678e3'),featured:true},
@@ -27,6 +27,7 @@ function seed(){ if(fs.existsSync(DATA_FILE)) return JSON.parse(fs.readFileSync(
  orders:[],subscribers:[]};
  fs.writeFileSync(DATA_FILE,JSON.stringify(db,null,2)); return db;}
 let db=seed();
+if(db.settings&&!('payOnDelivery' in db.settings))db.settings.payOnDelivery=true;
 if(!db.promos)db.promos=[];
 const hash=(s,salt)=>crypto.createHash('sha256').update(salt+s).digest('hex');
 if(!db.admins||!db.admins.length){const salt=crypto.randomBytes(8).toString('hex');db.admins=[{id:'root',email:ADMIN_EMAIL,salt,hash:hash(ADMIN_PASSWORD,salt),createdAt:new Date().toISOString()}]}
