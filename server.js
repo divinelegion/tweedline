@@ -28,7 +28,7 @@ function seed(){ if(fs.existsSync(DATA_FILE)) return JSON.parse(fs.readFileSync(
  fs.writeFileSync(DATA_FILE,JSON.stringify(db,null,2)); return db;}
 let db=seed();
 if(db.settings&&!('payOnDelivery' in db.settings))db.settings.payOnDelivery=true;
-const _cm={'Men\'s Shirts':'Shirts',"Women's Jackets":'Ladies'};if(Array.isArray(db.products))db.products.forEach(p=>{if(_cm[p.category])p.category=_cm[p.category];});save();
+const _cm={'Men\'s Shirts':'Shirts',"Women's Jackets":'Ladies'};if(Array.isArray(db.products))db.products.forEach(p=>{if(_cm[p.category])p.category=_cm[p.category];});
 if(!db.promos)db.promos=[];
 const hash=(s,salt)=>crypto.createHash('sha256').update(salt+s).digest('hex');
 if(!db.admins||!db.admins.length){const salt=crypto.randomBytes(8).toString('hex');db.admins=[{id:'root',email:ADMIN_EMAIL,salt,hash:hash(ADMIN_PASSWORD,salt),createdAt:new Date().toISOString()}]}
