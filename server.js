@@ -36,7 +36,8 @@ const save=()=>fs.writeFileSync(DATA_FILE,JSON.stringify(db,null,2));
 if(db.settings&&db.settings.heroTitle==='TWEEDLADY'){db.settings.heroTitle='TWEEDLINE';save();}
 const _newHeroPan=[{img:'/img/tl-01.jpg',label:'The Collection'},{img:'/img/tl-02.jpg',label:'The Collection'},{img:'/img/tl-03.jpg',label:'The Collection'},{img:'/img/tl-04.jpg',label:'The Collection'},{img:'/img/tl-05.jpg',label:'The Collection'},{img:'/img/tl-06.jpg',label:'The Collection'},{img:'/img/tl-07.jpg',label:'The Collection'}];
 if(Array.isArray(db.settings?.heroPan)&&db.settings.heroPan.some(p=>/\/img\/cell-/.test(String(p?.img||'')))){db.settings.heroPan=_newHeroPan;save();}
-if(!Array.isArray(db.settings?.signatureImages)||db.settings.signatureImages.some(x=>/\/img\/cell-/.test(String(x)))){db.settings.signatureImages=['/img/tl-01.jpg','/img/tl-02.jpg','/img/tl-03.jpg'];save();}
+const _oldSig=['/img/tl-01.jpg','/img/tl-02.jpg','/img/tl-03.jpg'];
+if(!Array.isArray(db.settings?.signatureImages)||db.settings.signatureImages.some(x=>/\/img\/cell-/.test(String(x)))||JSON.stringify(db.settings.signatureImages)===JSON.stringify(_oldSig)){db.settings.signatureImages=['/img/tl-08.jpg','/img/tl-09.jpg','/img/tl-10.jpg'];save();}
 const effPrice=p=>{let x=+p.price||0;if(db.settings.saleActive&&+db.settings.salePercent>0)x*=1-(+db.settings.salePercent)/100;return Math.round(x)};
 const tokens=new Map();
 function token(adminId){const t=crypto.randomBytes(24).toString('hex');tokens.set(t,{exp:Date.now()+8*3600e3,adminId});return t}
