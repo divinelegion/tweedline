@@ -100,7 +100,7 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.75rem,3vw,2.5rem) clamp(.75rem,1.5vw,1.25rem);perspective:1400px}
 .card{position:relative;display:grid;gap:.75rem;align-content:start;transform-style:preserve-3d;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--stone)}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:right top;transition:transform 900ms cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.03)}
 .badge{position:absolute;left:.6rem;top:.6rem;z-index:1;padding:.3rem .55rem;background:var(--off-white);font:600 .68rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .soldout{position:absolute;inset:auto .6rem .6rem 0;padding:.3rem .55rem;background:var(--obsidian);color:var(--off-white);font:600 .68rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
