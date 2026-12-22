@@ -25,7 +25,7 @@ function render(){const list=products.filter(p=>cat==='All'||p.category===cat);c
  <div class="b"><h3>${p.name}</h3><div class="meta">${p.category} · ${p.color||''} · ${p.stock>0?p.stock+' in stock':'Sold out'}</div>
  <div class="price">${money(eff(p))}${(p.compareAt>p.price?p.compareAt:p.price)>eff(p)?`<s>${money(p.compareAt>p.price?p.compareAt:p.price)}</s>`:''}</div>${settings.saleActive&&+settings.salePercent>0?`<div class="save">Sale — ${settings.salePercent}% off</div>`:off?`<div class="save">Save ${off}%</div>`:''}
  <div class="meta" style="margin:10px 0">One size fits all</div>
- <button class="btn" ${p.stock<=0?'disabled':''} onclick="add('${p.id}')">${p.stock<=0?'Sold out':'Add to bag'}</button></div></article>`}).join('')+(list.length>shown?`<div class="loadmore"><button class="btn btn--ghost" onclick="location.href='products.html'">Load more (${list.length-shown} left)</button></div>`:''):'<p>No pieces in this category yet.</p>';renderCart();}
+ <button class="btn" ${p.stock<=0?'disabled':''} onclick="add('${p.id}')">${p.stock<=0?'Sold out':'Add to bag'}</button></div></article>`}).join('')+(list.length>shown?`<div class="loadmore"><button class="btn btn--ghost" onclick="location.href='products.html'">View more (${list.length-shown} left)</button></div>`:''):'<p>No pieces in this category yet.</p>';renderCart();}
 window.more=()=>{shown+=12;render()};
 function add(id){const size='One Size';const ex=cart.find(c=>c.id===id&&c.size===size);if(ex){ex.qty++;saveCart();renderCart();const b=$('#fab');b.classList.remove('pop');b.offsetHeight;b.classList.add('pop');return}
 cart.push({id,qty:1,size});saveCart();renderCart();if(!sessionStorage.getItem('tl_bagOpened')){sessionStorage.setItem('tl_bagOpened','1');$('#drawer').classList.add('open')}}
