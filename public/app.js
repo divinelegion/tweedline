@@ -15,7 +15,7 @@ const hf=HERO_FONTS[settings.heroFont];if(hf){$('#heroTitle').style.fontFamily=h
 const it=$('#introTag');if(it&&settings.introTag)it.textContent=settings.introTag.toUpperCase();
 $('#aboutText').textContent=settings.about;$('#footAbout').textContent=settings.about;$('#shipNote').textContent=settings.shippingNote;$('#payNote').textContent=settings.paymentNote;$('#shipNote2').textContent=settings.shippingNote;const pdw=document.querySelector('#payDeliveryWrap');if(pdw)pdw.style.display=settings.payOnDelivery?'flex':'none';
 const soc=(Array.isArray(settings.socials)?settings.socials:[]).filter(s=>s.visible!==false&&s.url&&s.name);
-$('#socials').innerHTML=soc.length?soc.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join('<br>'):'<a href="#contact">Follow us</a>';
+$('#socials').innerHTML=soc.length?soc.map(s=>`<a href="${String(s.url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">${s.name}</a>`).join('<br>'):'<a href="#contact">Follow us</a>';
 $('#contact').textContent=settings.contactEmail||'';$('#yr').textContent=new Date().getFullYear();document.title=settings.storeName+' — '+settings.tagline;const sn=settings.storeName||'TWEEDLINE',tg=settings.tagline||'Timeless Confidence';['#brandTop','#brandFoot','#brandCopy','#introBrand'].forEach(s=>{const el=$(s);if(el)el.textContent=sn});['#brandTopTag','#brandFootTag'].forEach(s=>{const el=$(s);if(el)el.textContent=tg});}
 function renderCats(){const cats=['All',...new Set(products.map(p=>p.category))];$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c.replace(/'/g,"\\'")}';shown=12;renderCats();render()">${c}</button>`).join('')}
 let shown=12;
