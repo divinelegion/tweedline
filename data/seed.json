@@ -5,7 +5,7 @@
     "announcement": "Now live: the Long-Sleeve, Short-Sleeve and Lady tweed collections. Nationwide delivery across Nigeria.",
     "heroTitle": "TWEEDLINE",
     "heroSub": "Tweed tailoring for her and him — designed for timeless confidence.",
-    "heroImage": "/img/cell-24.jpg",
+    "heroImage": "/img/tl-01.jpg",
     "about": "TWEEDLINE's goal: timeless confidence, tailored for every body. Considered tweeds for him and her — Pieces cut and finished to be worn, loved and lived in, season after season.",
     "currency": "₦",
     "contactEmail": "hello@tweedline.ng",
@@ -32,19 +32,40 @@
     "heroFont": "Inter Bold",
     "heroPan": [
       {
-        "img": "/img/cell-04.jpg",
-        "label": "The Long-Sleeve — Him"
+        "img": "/img/tl-01.jpg",
+        "label": "The Collection"
       },
       {
-        "img": "/img/cell-13.jpg",
-        "label": "The Short-Sleeve — Him"
+        "img": "/img/tl-02.jpg",
+        "label": "The Collection"
       },
       {
-        "img": "/img/cell-24.jpg",
-        "label": "The Lady — Her"
+        "img": "/img/tl-03.jpg",
+        "label": "The Collection"
+      },
+      {
+        "img": "/img/tl-04.jpg",
+        "label": "The Collection"
+      },
+      {
+        "img": "/img/tl-05.jpg",
+        "label": "The Collection"
+      },
+      {
+        "img": "/img/tl-06.jpg",
+        "label": "The Collection"
+      },
+      {
+        "img": "/img/tl-07.jpg",
+        "label": "The Collection"
       }
     ],
-    "payOnDelivery": true
+    "payOnDelivery": true,
+    "signatureImages": [
+      "/img/tl-01.jpg",
+      "/img/tl-02.jpg",
+      "/img/tl-03.jpg"
+    ]
   },
   "products": [
     {
