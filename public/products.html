@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products — TWEEDLINE</title><meta name="description" content="TWEEDLINE products">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar" id="announce"></div>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="/"><b id="brandTop">TWEEDLINE</b><small id="brandTopTag">Timeless Confidence</small></a>
+<nav class="links" aria-label="Primary"><a href="/">Home</a><a href="products.html">Products</a><a href="/admin.html">Admin</a></nav></div></header>
+<main class="wrap" id="shop">
+<div class="section-heading rv"><p class="sh-index">01 — Products</p><h2 class="sh-title">The Collection</h2><p class="sh-note">Considered tweeds, sculpted tailoring and pieces made to be worn season after season.</p></div>
+<div class="chips" id="chips"><button class="chip on" onclick="cat='All';render()">All</button></div>
+<div class="grid" id="grid"></div></main>
+<script>
+const $=s=>document.querySelector(s),money=n=>'₦'+Number(n).toLocaleString('en-NG');
+let products=[],settings={},cat='All',shown=12,cart=JSON.parse(localStorage.getItem('tl_cart')||'[]');
+const saveCart=()=>localStorage.setItem('tl_cart',JSON.stringify(cart));
+const eff=p=>settings.saleActive&&+settings.salePercent>0?Math.round(p.price*(1-+settings.salePercent/100)):p.price;
+function render(){const list=products.filter(p=>cat==='All'||p.category===p.category);const vis=list.slice(0,shown);
+$('#grid').innerHTML=list.length?vis.map(p=>{const off=p.compareAt>p.price?Math.round((1-p.price/p.compareAt)*100):0;return `<article class="card rv"><div class="ph"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.badge?`<span class="badge">${p.badge}</span>`:''}${p.stock<=0?'<span class="soldout">Sold out</span>':''}</div><div class="b"><h3>${p.name}</h3><div class="meta">${p.category} · ${p.color||''} · ${p.stock>0?p.stock+' in stock':'Sold out'}</div><div class="price">${money(eff(p))}${(p.compareAt>p.price?p.compareAt:p.price)>eff(p)?`<s>${money(p.compareAt>p.price?p.compareAt:p.price)}</s>`:''}</div>${settings.saleActive&&+settings.salePercent>0?`<div class="save">Sale — ${settings.salePercent}% off</div>`:off?`<div class="save">Save ${off}%</div>`:''}<div class="meta" style="margin:10px 0">One size fits all</div><button class="btn" ${p.stock<=0?'disabled':''} onclick="add('${p.id}')">${p.stock<=0?'Sold out':'Add to bag'}</button></div></article>`}).join('')+(list.length>shown?`<div class="loadmore"><button class="btn btn--ghost" onclick="shown+=12;render()">Load more (${list.length-shown} left)</button></div>`:''):'<p>No pieces in this category yet.</p>';renderCart();}
+function add(id){const p=products.find(x=>x.id===id);if(!p||p.stock<=0)return;const c=cart.find(x=>x.id===id);if(c)c.qty+=1;else cart.push({id:p.id,name:p.name,price:eff(p),image:p.image,qty:1});saveCart();renderCart();}
+function renderCart(){const n=cart.reduce((a,x)=>a+x.qty,0);const el=document.querySelector('.cartcount');if(el)el.textContent=n;}
+async function load(){const [p,s]=await Promise.all([fetch('/api/products').then(r=>r.json()),fetch('/api/settings').then(r=>r.json())]);products=p;settings=s;const cats=['All',...new Set(products.map(x=>x.category))];const chips=document.getElementById('chips');chips.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c.replace(/'/g,"\\'")}';shown=12;render();document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===cat))">${c}</button>`).join('');render();}
+load();
+fetch('/api/settings').then(r=>r.json()).then(s=>{const a=document.getElementById('announce');if(a)a.textContent=s.announcement||'';const bt=document.getElementById('brandTop');if(bt)bt.textContent=s.storeName||'TWEEDLINE';const btg=document.getElementById('brandTopTag');if(btg)btg.textContent=s.tagline||'';});
+</script></body></html>
